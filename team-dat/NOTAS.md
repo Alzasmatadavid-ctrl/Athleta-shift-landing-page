@@ -26,6 +26,14 @@ Variante de la landing con la **nueva marca de servicio de David: TEAM DAT – D
 | Pruebas | Las mismas y reales: +50 clientes, −50 kg, casos de David, Ivan y Juan Pablo. La cita de David termina en «Por eso creé TEAM DAT.» |
 | Formulario | El Jotform es el mismo que el de Kaizen; su pantalla de bienvenida lleva el triángulo, que encaja con la marca. |
 
+## Editar textos con el ratón (vista previa)
+
+David puede cambiar los textos él mismo desde la vista previa de claude.ai: botón «Editar textos» abajo a la izquierda → clic en un texto → escribir → «Guardar». Enter termina, Mayús+Enter hace salto de línea y Ctrl+I destaca en azul (se guarda como `<em>`).
+
+- **Cómo funciona:** cada texto editable de `src/body.html` lleva `data-e="eN"` (194 marcados con `tools/marcar_editables.py`; las claves no se cambian nunca). El editor (`src/editor.js` y `src/editor.css`) solo entra con `build.py --artifact`; la web publicada no lo lleva. Al guardar, la página publica `edits.json` en el propio artefacto (capacidad `artifact`, forma de archivos) y lo aplica al cargar antes de arrancar `app.js`.
+- **Pasarlo a la web:** leer `edits.json` del artefacto (Artifact `read` con `path: "edits.json"`), `python3 tools/aplicar_ediciones.py edits.json`, `python3 build.py` y probar. Solo se conservan `<em>`, `<strong>`, `<b>`, `<small>` y `<br>`; el resto queda en texto plano. Tras aplicarlo, publicar la vista previa de nuevo con un `edits.json` vacío o sin él, para no aplicar los cambios dos veces.
+- **Elementos nuevos:** si se añade un texto a `body.html`, volver a pasar `tools/marcar_editables.py`: numera solo los nuevos, desde el número más alto.
+
 Las secciones de abajo vienen de la versión Kaizen: la técnica (estructura de archivos, pruebas, fondos, tarjetas flotantes) es la misma; los textos vigentes están en `src/body.html`.
 
 ## Cómo trabajar con David

@@ -6,7 +6,8 @@
 
     python3 team-dat/src/build.py --artifact RUTA.html
         Además genera el fragmento sin <html>/<head>/<body> que pide la
-        vista previa de claude.ai (herramienta Artifact).
+        vista previa de claude.ai (herramienta Artifact), con el editor de
+        textos incluido (editor.js / editor.css). La web publicada no lo lleva.
 
 Fuentes: styles.css, body.html, app.js y shader.frag.
 index.html es un archivo generado: no se edita a mano.
@@ -84,5 +85,14 @@ print(f'index.html: {len(full)} caracteres (shader: {len(frag_min)})')
 if '--artifact' in sys.argv:
     dst = Path(sys.argv[sys.argv.index('--artifact') + 1])
     dst.parent.mkdir(parents=True, exist_ok=True)
-    dst.write_text(page.replace('</head>\n<body>\n', '').strip() + '\n', encoding='utf-8')
-    print(f'fragmento para la vista previa: {dst}')
+    # La vista previa lleva además el editor de textos (editor.js / editor.css):
+    # aplica los textos guardados en edits.json antes de arrancar app.js.
+    ed_css = read('editor.css').strip()
+    ed_js = read('editor.js').strip()
+    style_block = f'<style>\n{css}\n</style>'
+    app_block = f'<script>\n{js}\n</script>'
+    assert page.count(style_block) == 1 and page.count(app_block) == 1
+    preview = page.replace(style_block, f'<style>\n{css}\n{ed_css}\n</style>')
+    preview = preview.replace(app_block, '<script>\n' + ed_js + '\nwindow.__tdApp = function () {\n' + js + '\n};\nTDE.boot();\n</script>')
+    dst.write_text(preview.replace('</head>\n<body>\n', '').strip() + '\n', encoding='utf-8')
+    print(f'fragmento para la vista previa (con editor de textos): {dst}')

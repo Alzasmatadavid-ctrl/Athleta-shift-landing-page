@@ -1,0 +1,27 @@
+/* Editor de textos de la vista previa (solo con build.py --artifact) */
+.tde-bar{position:fixed;z-index:90;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;gap:8px;font-family:var(--f-body);max-width:calc(100vw - 32px)}
+.tde-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 12.5px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 0 1px rgba(169,195,255,.3) inset,0 14px 34px -12px rgba(0,0,0,.85);transition:background .2s,opacity .2s}
+.tde-btn:hover{background:var(--blue-hi)}
+.tde-btn:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.tde-btn svg{width:16px;height:16px}
+.tde-btn:disabled{opacity:.4;cursor:default;background:var(--blue)}
+.tde-ghost{background:rgba(214,224,255,.08);color:var(--text);box-shadow:0 0 0 1px rgba(214,224,255,.22) inset}
+.tde-ghost:hover{background:rgba(214,224,255,.16)}
+.tde-ghost:disabled{background:rgba(214,224,255,.08)}
+.tde-panel{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding:10px;border-radius:20px;background:rgba(5,7,13,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(169,195,255,.28),0 24px 60px -24px rgba(0,0,0,.95)}
+.tde-panel[hidden],.tde-toggle[hidden]{display:none}
+.tde-msg{flex:0 1 auto;width:230px;margin:0 6px;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.tde-on [data-e]{outline:1px dashed rgba(76,125,240,.7);outline-offset:3px;border-radius:2px;cursor:text;-webkit-user-select:text;user-select:text}
+.tde-on [data-e]:hover{outline:1px solid var(--blue-hi)}
+.tde-on [data-e]:focus{outline:2px solid var(--ice);outline-offset:3px}
+.tde-on [data-e].tde-dirty{outline:2px solid var(--dawn)}
+.tde-on .sticky-cta{display:none!important}
+.tde-on .pain-list li,.tde-on .pack-list li,.tde-on .case,.tde-on .figs>div{animation-play-state:paused}
+@media (max-width:860px){
+  .tde-bar{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+  .tde-on .tde-bar{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .tde-panel{padding:8px;flex-wrap:wrap}
+  .tde-msg{flex:1 1 100%;width:auto;margin:2px 6px 4px}
+  .tde-panel .tde-btn{padding:0 14px}
+}
+@media print{.tde-bar{display:none}}
