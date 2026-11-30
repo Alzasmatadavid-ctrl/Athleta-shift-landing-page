@@ -11,6 +11,7 @@ Variante de la landing con la **nueva marca de servicio de David: TEAM DAT – D
 - **Para quién, sobre todo:** personas **comprometidas** (pedido por David el 30-11-2026). Va en la etiqueta de la portada («Para hombres comprometidos de 25 a 45 años»), en la frase bajo «TEAM DAT no es para todo el mundo» y como primer punto de «Es para ti si…». Su Jotform ya pregunta del 1 al 5 por el compromiso.
 - **Acción del visitante:** rellenar la solicitud (el mismo Jotform) → David contacta en menos de 48 h → llamada de valoración.
 - **Carpeta:** `team-dat/` · se publica en Vercel en `/team-dat/` (misma rama y proyecto que Kaizen).
+- **Vista previa privada (claude.ai):** https://claude.ai/artifact/HVj3xmyynsxtqaHjanavH5 · se actualiza con `python3 team-dat/src/build.py --artifact RUTA.html` y publicando ese archivo con las imágenes de `team-dat/assets`.
 
 ## TEAM DAT: decisiones de marca y contenido
 
