@@ -30,7 +30,7 @@ Landing de captación del **Método Kaizen** (David Alzas Coach): pérdida de gr
 | Letra | **Sin cursiva.** No le gusta la cursiva con serifa. |
 | Concepto | «La ascensión»: una subida de la noche al amanecer. |
 | Tarjetas flotantes | «¿Te suena?», Resultados y El acompañamiento van en tarjetas con sombra profunda y un vaivén lento (pedido por David el 24-11-2026). El 30-11-2026 pidió «buenas separaciones»: las rejillas de ¿Te suena? y El acompañamiento son regulares (sin columnas desplazadas) y sus tarjetas flotan **a la vez**, para que los huecos no cambien nunca; la vida individual la pone el filo de luz de cada tarjeta, que se enciende en ola. No volver a desacompasar el vaivén de tarjetas que están en filas. El vaivén usa la propiedad CSS `translate` para no pisar el `transform` de las animaciones de entrada, y se apaga con movimiento reducido. |
-| Portada | **Logotipo Kaizen, no foto** (pedido por David el 13-11-2026). El triángulo va dibujado en SVG entre «Pierde» y «grasa»; en móvil, encima del titular. La foto de David sigue en Historia y Resultados. |
+| Portada | **Triángulo de la marca personal de David, no foto** (pedido por David el 13-11-2026). El triángulo va dibujado en SVG entre «Pierde» y «grasa»; en móvil, encima del titular. La foto de David sigue en Historia y Resultados. |
 
 ## Dirección de arte
 
@@ -46,7 +46,7 @@ Landing de captación del **Método Kaizen** (David Alzas Coach): pérdida de gr
 
 | # | Sección | `id` | Qué hace |
 |---|---|---|---|
-| 1 | Portada | `#hero` | «Pierde grasa y que esta vez dure». El logotipo Kaizen (triángulo en SVG, se dibuja al cargar) entre las dos palabras, bajo la Vía Láctea y con la cumbre al fondo. CTA y prueba social. |
+| 1 | Portada | `#hero` | «Pierde grasa y que esta vez dure». El triángulo de la marca personal de David (SVG, se dibuja al cargar; no es un logotipo de Kaizen) entre las dos palabras, bajo la Vía Láctea y con la cumbre al fondo. CTA y prueba social. |
 | 2 | Los 52 lunes | `#problema` | Escena fija: el contador sube y las semanas se tachan. Después, «¿Te suena?»: seis frases del cliente en tarjetas flotantes (rejilla de 3 columnas con huecos iguales de 28 px; 2 en tableta; 1 en móvil). |
 | 3 | Historia | `#historia` | De 65 a 95 kg, formación, −25 kg en 9 meses. Tres fotos. |
 | 4 | Manifiesto | `#kaizen` | Qué significa Kaizen; las palabras se encienden al bajar. |
