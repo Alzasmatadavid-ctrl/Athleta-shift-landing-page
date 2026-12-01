@@ -291,7 +291,7 @@
   [['.pile', 0.14], ['.cases', 0.08]].forEach(function (p) {
     var box = $(p[0]);
     if (!box) return;
-    gsap.from($$('.print', box), { y: 70, opacity: 0, rotation: function (i) { return (i % 2 ? 1 : -1) * 14; }, scale: 1.12, duration: 0.9, ease: 'power3.out', stagger: p[1], clearProps: 'all', scrollTrigger: { trigger: box, start: 'top 82%', once: true } });
+    gsap.from($$('.print', box), { y: 40, opacity: 0, scale: 0.94, duration: 0.9, ease: 'power3.out', stagger: p[1], clearProps: 'all', scrollTrigger: { trigger: box, start: 'top 82%', once: true } });
   });
   gsap.from('.case > :not(.case-prints)', { y: 22, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.04, scrollTrigger: { trigger: '.cases', start: 'top 70%', once: true } });
   // Permiso de ascenso: el billete sube y los sellos caen

@@ -162,7 +162,7 @@ var TDE = (function () {
     bar = d.createElement('div');
     bar.className = 'tde-bar';
     bar.innerHTML =
-      '<button class="tde-btn tde-toggle" type="button">' + PENCIL + '<span>Editar textos</span></button>' +
+      '<button class="tde-btn tde-toggle" type="button" aria-label="Editar textos">' + PENCIL + '<span>Editar textos</span></button>' +
       '<div class="tde-panel" role="toolbar" aria-label="Edición de textos" hidden>' +
       '<p class="tde-msg" aria-live="polite"></p>' +
       '<button class="tde-btn tde-save" type="button">Guardar</button>' +

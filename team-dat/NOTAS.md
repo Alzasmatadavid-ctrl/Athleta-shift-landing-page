@@ -23,6 +23,7 @@ Variante de la landing con la **nueva marca de servicio de David: TEAM DAT – D
 | Mensajes | Dejar de entrenar sin dirección y de seguir dietas genéricas; estrategia según objetivo, punto de partida y agenda; seguimiento y ajustes; criterio profesional; transformación que se pueda mantener. Sin promesas milagro ni resultados garantizados. |
 | Secciones | Misma estructura que Kaizen. «Qué significa Kaizen» pasa a «Nuestra filosofía» (`#filosofia`); «El mecanismo» pasa a «La diferencia» (plan genérico frente a tu estrategia); «Así funciona Kaizen» pasa a «Así trabajamos» (las cinco etapas de la montaña se mantienen, sin las etiquetas «Campo base», «Campamento I–III» y «Cumbre», que David pidió quitar el 01-12-2026). |
 | Dudas | Nueva: «¿Sirve si quiero ganar músculo y no solo perder grasa?». |
+| Fotos | Sin aspecto de copia pegada (sin papel, cinta ni giro), pedido por David el 01-12-2026. Resultados: antes y después juntos en una pieza redondeada con una flecha en medio y etiquetas en píldora («Después» en azul). Historia: tres fotos limpias que suben como escalones (Antes → En el camino → Hoy). |
 | Pruebas | Las mismas y reales: +50 clientes, −50 kg, casos de David, Ivan y Juan Pablo. La cita de David termina en «Por eso creé TEAM DAT.» |
 | Formulario | El Jotform es el mismo que el de Kaizen; su pantalla de bienvenida lleva el triángulo, que encaja con la marca. |
 
