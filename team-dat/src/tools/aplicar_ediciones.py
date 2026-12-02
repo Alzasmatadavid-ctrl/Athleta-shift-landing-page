@@ -54,7 +54,8 @@ class Clean(HTMLParser):
                 self.out.append(f'</{name}>')
         text = ''.join(self.out).replace(' ', '&nbsp;')
         text = re.sub(r'(<br>\s*)+$', '', text)
-        return re.sub(r'\s+', ' ', text).strip()
+        text = re.sub(r'\s+', ' ', text).strip()
+        return re.sub(r'^(?:&nbsp;|\s)+|(?:&nbsp;|\s)+$', '', text)
 
 
 def clean(value):

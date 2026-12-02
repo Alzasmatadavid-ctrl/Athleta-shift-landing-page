@@ -515,18 +515,39 @@ a{color:inherit}
 .pledge small{display:block;margin-top:10px;color:var(--muted);font-size:13px}
 .form-card{position:relative;background:var(--night-2);border:1px solid rgba(169,195,255,.34);border-radius:8px;box-shadow:0 50px 140px -40px rgba(43,99,214,.75),0 0 0 6px rgba(43,99,214,.08);overflow:hidden}
 .form-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.form-head b{font-size:15px;font-weight:600}
-.form-head span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ice);display:flex;align-items:center;gap:8px}
-.form-head span::before{content:"";width:7px;height:7px;border-radius:50%;background:#59D38C;box-shadow:0 0 0 4px rgba(89,211,140,.18)}
+.form-time{flex:none;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ice);display:flex;align-items:center;gap:8px}
+.form-time::before{content:"";width:7px;height:7px;border-radius:50%;background:#59D38C;box-shadow:0 0 0 4px rgba(89,211,140,.18)}
+.steps{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;min-width:0}
+.st{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--muted);transition:color .3s}
+.st+.st::before{content:"";width:18px;height:1px;background:var(--line);margin-right:5px}
+.st-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(169,195,255,.35);font-family:var(--f-mono);font-size:11.5px;font-weight:500;color:var(--soft);transition:background .3s,border-color .3s,color .3s}
+.st[aria-current="step"]{color:var(--text)}
+.st[aria-current="step"] .st-n{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px rgba(43,99,214,.22)}
+.st.is-done .st-n{background:rgba(89,211,140,.16);border-color:rgba(89,211,140,.6);color:#59D38C;font-size:0}
+.st.is-done .st-n::after{content:"";width:9px;height:5px;border:solid #59D38C;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.step-panel[hidden]{display:none}
+.step-intro{margin:0;padding:16px 22px;font-size:15px;line-height:1.5;color:var(--soft);border-bottom:1px solid var(--line)}
+.cal-slot{background:#fff;min-height:240px}
+.cal-slot iframe{display:block;width:100%;height:700px;border:0}
+.nojs{margin:0;padding:24px;color:var(--night)}
+.nojs a{color:var(--blue)}
 #form-slot{min-height:220px;background:#000}
 #form-slot iframe{display:block;width:100%;min-height:640px;border:0}
-#form-slot.is-link{background:transparent;display:grid;place-items:center;align-content:center;text-align:center;padding:56px 24px;gap:16px}
-#form-slot.is-link p{margin:0;color:var(--soft);max-width:36ch;font-size:15.5px}
+#form-slot.is-link,.cal-slot.is-link{background:transparent;display:grid;place-items:center;align-content:center;text-align:center;min-height:0;padding:56px 24px;gap:16px}
+#form-slot.is-link p,.cal-slot.is-link p{margin:0;color:var(--soft);max-width:36ch;font-size:15.5px}
+.booked{display:flex;align-items:flex-start;gap:14px;padding:16px 22px;background:rgba(89,211,140,.07);border-bottom:1px solid rgba(89,211,140,.22)}
+.booked-ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(89,211,140,.16);color:#59D38C}
+.booked-ic svg{width:15px;height:15px}
+.booked p{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}
+.booked b{color:var(--text);font-weight:600}
+.link-btn{padding:0;border:0;background:none;font:inherit;color:var(--ice);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.link-btn:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 .form-foot{padding:14px 22px 18px;font-size:13px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line)}
 .form-foot a{color:var(--ice)}
 .closing{margin-top:clamp(84px,11vw,150px);text-align:center}
 .closing .display{font-size:clamp(42px,8.4vw,128px)}
 @media (max-width:960px){.offer-grid{grid-template-columns:minmax(0,1fr);margin-top:-7vh}.form-card{order:-1}.summit-view{min-height:84svh;padding-bottom:36vh}}
+@media (max-width:560px){.form-head{padding:14px 16px}.steps{flex-direction:column;align-items:flex-start;gap:8px}.st{font-size:13.5px;gap:9px}.st+.st::before{display:none}.st-n{width:24px;height:24px}.step-intro,.booked{padding:14px 16px}.form-time{display:none}.cal-slot iframe{height:1040px}}
 
 /* Pie */
 .foot{background:var(--night);border-top:1px solid var(--line);padding-block:30px calc(30px + env(safe-area-inset-bottom,0px))}
@@ -589,7 +610,7 @@ a{color:inherit}
       <p class="hero-sub" data-e="e13"><strong>Pierde grasa, gana músculo o recompón tu físico</strong> con un entrenamiento y una alimentación diseñados para tu objetivo, tu punto de partida y tu agenda. Seguimiento 1&nbsp;a&nbsp;1 y ajustes en cada revisión.</p>
       <div class="hero-cta">
         <a class="btn" href="#aplicar" data-magnetic><span class="bt" data-e="e14">Quiero mi estrategia</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <span class="cta-note" data-e="e15">Solicitud de 2 min · Respuesta en menos de 48 h</span>
+        <span class="cta-note" data-e="e15">Reserva tu llamada · 30 min por teléfono</span>
       </div>
       <div class="hero-proof">
         <div class="avatars" aria-hidden="true">
@@ -794,8 +815,8 @@ a{color:inherit}
             <figure class="print"><img src="assets/ivan-antes.webp" alt="Ivan antes" loading="lazy" width="261" height="340"><figcaption data-e="e103">Antes</figcaption></figure>
             <figure class="print"><img src="assets/ivan-despues.webp" alt="Ivan después" loading="lazy" width="152" height="340"><figcaption data-e="e104">Después</figcaption></figure>
           </div>
-          <p class="case-num" data-e="e105">−9<small>kg</small></p>
-          <p class="case-time" data-e="e106">En 6 semanas</p>
+          <p class="case-num" data-e="e105">−11<small>kg</small></p>
+          <p class="case-time" data-e="e106">En 6 semanas perdió grasa y ganó músculo</p>
           <blockquote data-e="e107">«Por mi trabajo y mis horarios pensaba que bajar grasa era casi imposible. Entendí que no necesitaba hacerlo perfecto: necesitaba un plan adaptado a mi vida.»</blockquote>
           <p class="case-who" data-e="e108"><b>Ivan</b>Socorrista · Nadador en categorías máster y absoluta</p>
         </article>
@@ -804,8 +825,8 @@ a{color:inherit}
             <figure class="print"><img src="assets/juanpablo-antes.webp" alt="Juan Pablo antes" loading="lazy" width="340" height="318" style="--oy:40%"><figcaption data-e="e109">Antes</figcaption></figure>
             <figure class="print"><img src="assets/juanpablo-despues.webp" alt="Juan Pablo después" loading="lazy" width="181" height="272" style="--oy:45%"><figcaption data-e="e110">Después</figcaption></figure>
           </div>
-          <p class="case-num" data-e="e111">−5<small>kg</small></p>
-          <p class="case-time" data-e="e112">En 6 semanas</p>
+          <p class="case-num" data-e="e111">−8<small>kg</small></p>
+          <p class="case-time" data-e="e112">En 8 semanas perdió grasa y ganó músculo</p>
           <blockquote data-e="e113">«Entre la universidad, el teatro y el trabajo pensaba que era imposible mejorar mi físico. He perdido grasa y he comprobado que se puede avanzar con poco tiempo.»</blockquote>
           <p class="case-who" data-e="e114"><b>Juan Pablo</b>Universitario, actor de teatro y monitor de natación</p>
         </article>
@@ -813,7 +834,7 @@ a{color:inherit}
       <p class="disclaimer" data-e="e115">Fotos y testimonios publicados con permiso de cada persona. Los resultados dependen del punto de partida, la constancia y el contexto de cada uno; no prometemos cifras ni plazos.</p>
       <div class="cta-row">
         <a class="btn" href="#aplicar"><span class="bt" data-e="e116">Quiero ser el siguiente</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <span class="cta-note" data-e="e117">Solicitud de 2 min · Sin compromiso</span>
+        <span class="cta-note" data-e="e117">Reserva tu llamada · Sin compromiso</span>
       </div>
     </div>
   </section>
@@ -928,7 +949,7 @@ a{color:inherit}
       <div class="wrap">
         <p class="eyebrow" data-e="e177">La cumbre empieza aquí</p>
         <h2 class="h2 rv" data-e="e178">Tu primer paso <em>es pequeño.</em></h2>
-        <p class="lead" data-e="e179">Rellena la solicitud. Reviso tu caso personalmente y, si TEAM DAT encaja contigo, te llamo.</p>
+        <p class="lead" data-e="e179">Reserva tu llamada de valoración y completa una solicitud breve. Así llego a la llamada conociendo ya tu caso.</p>
       </div>
     </div>
     <div class="summit-body">
@@ -943,9 +964,9 @@ a{color:inherit}
             <p data-e="e180"><b>+50 hombres</b> ya han dado este paso.</p>
           </div>
           <ol class="path">
-            <li><div><b data-e="e181">Solicitud de 2 minutos</b><span data-e="e182">Me cuentas tu situación y tu objetivo.</span></div></li>
-            <li><div><b data-e="e183">Llamada de valoración</b><span data-e="e184">Te contacto en menos de 48 h. Vemos tu caso y si podemos trabajar juntos.</span></div></li>
-            <li><div><b data-e="e185">Empiezas con tu estrategia</b><span data-e="e186">Análisis, plan a medida y seguimiento 1 a 1 desde el primer día.</span></div></li>
+            <li><div><b data-e="e181">Reserva tu llamada</b><span data-e="e182">Eliges día y hora. Son 30 minutos por teléfono y te llamo yo.</span></div></li>
+            <li><div><b data-e="e183">Completa tu solicitud</b><span data-e="e184">2 minutos para contarme tu situación y tu objetivo. Así preparo la llamada.</span></div></li>
+            <li><div><b data-e="e185">Hablamos y empiezas</b><span data-e="e186">En la llamada vemos tu caso. Si TEAM DAT encaja contigo, empiezas con tu plan a medida y seguimiento 1 a 1.</span></div></li>
           </ol>
           <div class="pledge">
             <span class="pledge-tag"><svg class="tri-mark" viewBox="0 0 160 81" aria-hidden="true" focusable="false"><path d="M37 2.2H72L54 21H106L88 2.2H157.5L80 78L2.5 2.2Z"/></svg><span class="pt" data-e="e187">Compromiso Team DAT</span></span>
@@ -953,12 +974,26 @@ a{color:inherit}
             <small data-e="e189">Te explico las condiciones exactas en la llamada de valoración.</small>
           </div>
         </div>
-        <div class="form-card">
-          <div class="form-head"><b data-e="e190">Solicitud · TEAM DAT</b><span>2 min</span></div>
-          <div id="form-slot">
-            <noscript><p style="padding:24px;color:#fff">Abre el formulario aquí: <a href="https://form.jotform.com/260646326019052">solicitud TEAM DAT</a></p></noscript>
+        <div class="form-card" id="reserva" data-step="1">
+          <div class="form-head">
+            <ol class="steps" aria-label="Pasos para entrar en TEAM DAT">
+              <li class="st" id="st-1" aria-current="step"><span class="st-n" aria-hidden="true">1</span><span data-e="e195">Reserva tu llamada</span></li>
+              <li class="st" id="st-2"><span class="st-n" aria-hidden="true">2</span><span data-e="e196">Completa tu solicitud</span></li>
+            </ol>
+            <span class="form-time" id="form-time">30 min</span>
           </div>
-          <div class="form-foot">¿No se carga? <a href="https://form.jotform.com/260646326019052" target="_blank" rel="noopener">Abre la solicitud en una pestaña nueva</a>. Tus datos solo se usan para valorar tu caso.</div>
+          <div class="step-panel" id="step-cal">
+            <p class="step-intro" data-e="e197">Elige día y hora. Te llamo yo al teléfono que indiques al reservar.</p>
+            <div class="cal-slot" id="cal-slot">
+              <noscript><p class="nojs">1. <a href="https://calendly.com/withdavidalzas/30min">Reserva tu llamada</a> · 2. <a href="https://form.jotform.com/260646326019052">Completa tu solicitud</a></p></noscript>
+            </div>
+            <div class="form-foot">¿No se carga el calendario? <a id="cal-open" href="https://calendly.com/withdavidalzas/30min" target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a>.<span id="cal-done-wrap" hidden> Cuando hayas reservado, <button type="button" class="link-btn" id="cal-done">continúa con tu solicitud</button>.</span></div>
+          </div>
+          <div class="step-panel" id="step-form" hidden>
+            <div class="booked" role="status"><span class="booked-ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><b data-e="e198">Llamada reservada.</b> <span data-e="e199">Te llegará la confirmación por email. Último paso: cuéntame tu caso en 2 minutos.</span></p></div>
+            <div id="form-slot"></div>
+            <div class="form-foot">¿No se carga? <a href="https://form.jotform.com/260646326019052" target="_blank" rel="noopener">Abre la solicitud en una pestaña nueva</a>. Tus datos solo se usan para valorar tu caso.</div>
+          </div>
         </div>
       </div>
       <div class="wrap closing">
@@ -995,34 +1030,115 @@ a{color:inherit}
   function $(s, c) { return (c || d).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
 
-  /* ---------- Formulario Jotform ---------- */
-  (function mountForm() {
-    var slot = d.getElementById('form-slot');
-    if (!slot) return;
-    // Dentro de una vista previa enmarcada no se pueden incrustar formularios externos: mostramos un botón.
-    if (window.self !== window.top) {
-      slot.classList.add('is-link');
-      slot.innerHTML = '<p>Pulsa el botón para abrir la solicitud.</p>' +
-        '<a class="btn" href="' + FORM_URL + '" target="_blank" rel="noopener">Abrir la solicitud</a>';
-      return;
+  /* ---------- Paso 1: reservar llamada (Calendly) · Paso 2: solicitud (Jotform) ----------
+     El formulario no aparece hasta que Calendly confirma la reserva, para que nadie
+     rellene la solicitud sin haber reservado. */
+  (function bookingFlow() {
+    var card = d.getElementById('reserva');
+    if (!card) return;
+    var CAL_URL = 'https://calendly.com/withdavidalzas/30min';
+    var CAL_ORIGIN = 'https://calendly.com';
+    var KEY = 'tdat-llamada-reservada', DAYS = 14;
+    var framed = window.self !== window.top;
+    var calSlot = d.getElementById('cal-slot'), formSlot = d.getElementById('form-slot');
+    var stepCal = d.getElementById('step-cal'), stepForm = d.getElementById('step-form');
+    var doneWrap = d.getElementById('cal-done-wrap'), calFrame = null, formMounted = false;
+
+    // Los parámetros de campaña (utm_source=instagram…) viajan a Calendly y a Jotform
+    function utm() {
+      var out = [];
+      try {
+        var q = new URLSearchParams(location.search);
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+          var v = q.get(k); if (v) out.push(k + '=' + encodeURIComponent(v));
+        });
+      } catch (e) { /* navegador antiguo */ }
+      return out;
     }
-    var iframe = d.createElement('iframe');
-    iframe.id = 'JotFormIFrame-' + FORM_ID;
-    iframe.title = 'Solicitud TEAM DAT';
-    iframe.allow = 'geolocation; microphone; camera; fullscreen';
-    iframe.setAttribute('scrolling', 'no');
-    iframe.loading = 'lazy';
-    iframe.src = FORM_URL;
-    slot.appendChild(iframe);
-    // El script oficial de Jotform ajusta la altura y reenvía los parámetros de la URL
-    // (por ejemplo utm_source=instagram). Si no carga, los añadimos nosotros.
-    var s = d.createElement('script');
-    s.src = 'https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js';
-    s.onload = function () {
-      if (window.jotformEmbedHandler) window.jotformEmbedHandler("iframe[id='JotFormIFrame-" + FORM_ID + "']", 'https://form.jotform.com/');
-    };
-    s.onerror = function () { if (location.search) iframe.src = FORM_URL + location.search; };
-    d.body.appendChild(s);
+    function remember() { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) { /* sin almacenamiento */ } }
+    function remembered() {
+      try { var t = +localStorage.getItem(KEY); return t > 0 && Date.now() - t < DAYS * 864e5; } catch (e) { return false; }
+    }
+    function refresh() { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }
+    function goTo(el) {
+      if (typeof lenis !== 'undefined' && lenis) lenis.scrollTo(el, { offset: -84, duration: 1.1 });
+      else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    function mountForm() {
+      if (formMounted) return;
+      formMounted = true;
+      var q = utm(), url = FORM_URL + (q.length ? '?' + q.join('&') : '');
+      // Dentro de una vista previa enmarcada no se pueden incrustar formularios externos: mostramos un botón.
+      if (framed) {
+        formSlot.classList.add('is-link');
+        formSlot.innerHTML = '<p>Pulsa el botón para abrir la solicitud.</p>' +
+          '<a class="btn" href="' + url + '" target="_blank" rel="noopener">Abrir la solicitud</a>';
+        return;
+      }
+      var iframe = d.createElement('iframe');
+      iframe.id = 'JotFormIFrame-' + FORM_ID;
+      iframe.title = 'Solicitud TEAM DAT';
+      iframe.allow = 'geolocation; microphone; camera; fullscreen';
+      iframe.setAttribute('scrolling', 'no');
+      iframe.src = FORM_URL;
+      formSlot.appendChild(iframe);
+      // El script oficial de Jotform ajusta la altura y reenvía los parámetros de campaña.
+      // Si no carga, los añadimos nosotros.
+      var s = d.createElement('script');
+      s.src = 'https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js';
+      s.onload = function () {
+        if (window.jotformEmbedHandler) window.jotformEmbedHandler("iframe[id='JotFormIFrame-" + FORM_ID + "']", 'https://form.jotform.com/');
+      };
+      s.onerror = function () { if (q.length) iframe.src = url; };
+      d.body.appendChild(s);
+    }
+
+    function showForm(scroll) {
+      card.setAttribute('data-step', '2');
+      stepCal.hidden = true;
+      stepForm.hidden = false;
+      var s1 = d.getElementById('st-1'), s2 = d.getElementById('st-2');
+      s1.removeAttribute('aria-current'); s1.classList.add('is-done');
+      s2.setAttribute('aria-current', 'step');
+      d.getElementById('form-time').textContent = '2 min';
+      mountForm();
+      setTimeout(refresh, 80);
+      if (scroll) setTimeout(function () { goTo(card); }, 120);
+    }
+
+    function mountCal() {
+      var q = ['embed_domain=' + encodeURIComponent(location.hostname || 'localhost'), 'embed_type=Inline',
+        'hide_event_type_details=1', 'hide_gdpr_banner=1'].concat(utm());
+      if (framed) {
+        calSlot.classList.add('is-link');
+        calSlot.innerHTML = '<p>Elige día y hora para tu llamada de valoración.</p>' +
+          '<a class="btn" id="cal-btn" href="' + CAL_URL + (utm().length ? '?' + utm().join('&') : '') + '" target="_blank" rel="noopener">Reservar mi llamada</a>';
+        d.getElementById('cal-btn').addEventListener('click', offerDone);
+        return;
+      }
+      calFrame = d.createElement('iframe');
+      calFrame.title = 'Reserva tu llamada de valoración';
+      calFrame.loading = 'lazy';
+      calFrame.src = CAL_URL + '?' + q.join('&');
+      calSlot.appendChild(calFrame);
+    }
+
+    // Si la reserva se hace en otra pestaña no podemos detectarla: entonces sí damos paso manual.
+    function offerDone() { setTimeout(function () { doneWrap.hidden = false; }, 1200); }
+    d.getElementById('cal-open').addEventListener('click', offerDone);
+    d.getElementById('cal-done').addEventListener('click', function () { remember(); showForm(true); });
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== CAL_ORIGIN || !e.data || typeof e.data.event !== 'string') return;
+      if (e.data.event === 'calendly.event_scheduled') { remember(); showForm(true); }
+      else if (e.data.event === 'calendly.page_height' && calFrame && e.data.payload) {
+        var h = parseInt(e.data.payload.height, 10);
+        if (h > 300 && h < 4000) { calFrame.style.height = h + 'px'; refresh(); }
+      }
+    });
+
+    if (remembered()) showForm(false); else mountCal();
   })();
 
   /* ---------- Las 52 semanas ---------- */

@@ -24,9 +24,20 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   ok('clase js-motion activa', await p.evaluate(() => document.documentElement.classList.contains('js-motion')));
   ok('fondo de la portada cargado (versión de escritorio)', await p.evaluate(() => { const pl = document.querySelector('.hero-plate'); return pl.classList.contains('is-ready') && /hero-d\.webp$/.test(pl.querySelector('img').currentSrc); }));
   ok('con las fotos listas, el cielo por código ni se crea', await p.evaluate(() => document.getElementById('sky').width === 300 && !document.documentElement.classList.contains('no-gl')));
-  const iframeSrc = await p.evaluate(() => { const f = document.querySelector('#form-slot iframe'); return f && f.src; });
-  ok('formulario Jotform incrustado', !!iframeSrc && iframeSrc.includes('260646326019052'), iframeSrc);
-  ok('utm_source llega al formulario', !!iframeSrc && iframeSrc.includes('utm_source=instagram'));
+  // Orden: primero Calendly, el formulario solo aparece tras reservar
+  const f0 = await p.evaluate(() => ({ cal: (document.querySelector('#cal-slot iframe') || {}).src || '', form: !!document.querySelector('#form-slot iframe'), panel: document.getElementById('step-form').hidden }));
+  ok('paso 1: calendario de Calendly incrustado', /calendly\.com\/withdavidalzas\/30min\?/.test(f0.cal) && f0.cal.includes('hide_event_type_details=1') && f0.cal.includes('embed_type=Inline'), f0.cal);
+  ok('utm_source llega a Calendly', f0.cal.includes('utm_source=instagram'));
+  ok('el formulario NO aparece antes de reservar', !f0.form && f0.panel, f0);
+  await p.evaluate(() => window.dispatchEvent(new MessageEvent('message', { origin: 'https://otra-web.com', data: { event: 'calendly.event_scheduled' } }))); await wait(p, 300);
+  ok('un aviso falso de otra web no abre el formulario', await p.evaluate(() => document.getElementById('step-form').hidden && !document.querySelector('#form-slot iframe')));
+  await p.evaluate(() => window.dispatchEvent(new MessageEvent('message', { origin: 'https://calendly.com', data: { event: 'calendly.event_scheduled', payload: {} } }))); await wait(p, 600);
+  const f1 = await p.evaluate(() => ({ form: (document.querySelector('#form-slot iframe') || {}).src || '', cal: document.getElementById('step-cal').hidden, step: document.getElementById('reserva').dataset.step, cur: document.getElementById('st-2').getAttribute('aria-current'), done: document.getElementById('st-1').classList.contains('is-done') }));
+  ok('paso 2: tras reservar aparece el formulario Jotform', f1.form.includes('260646326019052') && f1.cal && f1.step === '2' && f1.cur === 'step' && f1.done, f1);
+  ok('utm_source llega al formulario', f1.form.includes('utm_source=instagram'));
+  await p.reload({ waitUntil: 'domcontentloaded' }); await wait(p, 1500);
+  ok('al volver a la página recuerda la reserva (paso 2)', await p.evaluate(() => !document.getElementById('step-form').hidden && !!document.querySelector('#form-slot iframe') && !document.querySelector('#cal-slot iframe')));
+  await p.evaluate(() => localStorage.clear()); await p.goto(URL + '?utm_source=instagram', { waitUntil: 'domcontentloaded' }); await wait(p, 2500);
   ok('sin scroll horizontal', await p.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth));
   // lunes
   await scrollTo(p, "document.querySelector('#problema').getBoundingClientRect().top + scrollY + 5"); await wait(p, 900);
@@ -102,8 +113,13 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   p = await ctx.newPage();
   await p.setContent('<iframe src="' + URL + '" style="width:100%;height:780px;border:0"></iframe>'); await wait(p, 4000);
   const fr = p.frames().find(f => f.url().startsWith(URL));
-  const framed = await fr.evaluate(() => ({ link: document.getElementById('form-slot').classList.contains('is-link'), iframe: !!document.querySelector('#form-slot iframe'), href: (document.querySelector('#form-slot a') || {}).href }));
-  ok('en vista previa enmarcada: botón en vez de formulario', framed.link && !framed.iframe && /260646326019052/.test(framed.href), framed);
+  const framed = await fr.evaluate(() => ({ link: document.getElementById('cal-slot').classList.contains('is-link'), iframe: !!document.querySelector('#cal-slot iframe'), href: (document.querySelector('#cal-slot a') || {}).href, form: document.getElementById('step-form').hidden }));
+  ok('en vista previa enmarcada: botón de reservar en vez de calendario', framed.link && !framed.iframe && /calendly\.com\/withdavidalzas\/30min/.test(framed.href) && framed.form, framed);
+  await fr.evaluate(() => { document.getElementById('cal-btn').addEventListener('click', e => e.preventDefault()); document.getElementById('cal-btn').click(); }); await wait(p, 1600);
+  ok('enmarcada: tras abrir el calendario aparece "continúa con tu solicitud"', await fr.evaluate(() => !document.getElementById('cal-done-wrap').hidden));
+  await fr.evaluate(() => document.getElementById('cal-done').click()); await wait(p, 500);
+  const framed2 = await fr.evaluate(() => ({ link: document.getElementById('form-slot').classList.contains('is-link'), href: (document.querySelector('#form-slot a') || {}).href }));
+  ok('enmarcada: después, botón de la solicitud', framed2.link && /260646326019052/.test(framed2.href), framed2);
   await ctx.close(); await b.close();
 
   // ---------- Respaldo: si las fotos no llegan, arranca el cielo por código ----------

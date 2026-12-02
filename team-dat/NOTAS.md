@@ -26,6 +26,9 @@ Variante de la landing con la **nueva marca de servicio de David: TEAM DAT – D
 | Fotos | Sin aspecto de copia pegada (sin papel, cinta ni giro), pedido por David el 01-12-2026. Resultados: antes y después juntos en una pieza redondeada con una flecha en medio y etiquetas en píldora («Después» en azul). Historia: tres fotos limpias que suben como escalones (Antes → En el camino → Hoy). |
 | Pruebas | Las mismas y reales: +50 clientes, −50 kg, casos de David, Ivan y Juan Pablo. La cita de David termina en «Por eso creé TEAM DAT.» |
 | Formulario | El Jotform es el mismo que el de Kaizen; su pantalla de bienvenida lleva el triángulo, que encaja con la marca. |
+| Reserva primero | Pedido por David el 02-12-2026: **primero se reserva la llamada en Calendly y después se rellena el formulario**, para que nadie deje la solicitud sin reservar. La tarjeta de `#aplicar` (`#reserva`) tiene dos pasos: 1) calendario de Calendly incrustado (`calendly.com/withdavidalzas/30min`, con `hide_event_type_details=1` para que no se vea el nombre del evento); 2) el Jotform, que **no se carga** hasta que Calendly avisa de la reserva (mensaje `calendly.event_scheduled`, solo si viene de `https://calendly.com`). La reserva se recuerda 14 días en el navegador (`localStorage`, clave `tdat-llamada-reservada`). Si el calendario se abre en otra pestaña, y solo entonces, aparece «continúa con tu solicitud». En la vista previa de claude.ai salen botones en el mismo orden. Los parámetros `utm_*` viajan a Calendly y a Jotform. |
+| Calendly (ajustes de David) | Evento «Llamada de valoración Kaizen», 30 min, por teléfono (David llama), reservas hasta 3 días vista, con 3 preguntas propias. Pendiente que David cambie en Calendly: nombre y descripción (quitar Kaizen) e idioma a español. El enlace no cambia al renombrar. |
+| Jotform tras enviar | El formulario tiene activada una **redirección al terminar** (no se ve la dirección desde fuera; probablemente a Calendly, el orden antiguo). Cuando TEAM DAT se publique, cambiarla por un mensaje de gracias, o la persona volvería a ver el calendario. La web actual (davidalzascoach.com) usa el mismo formulario: no tocarla antes. |
 
 ## Editar textos con el ratón (vista previa)
 
@@ -48,7 +51,7 @@ Las secciones de abajo vienen de la versión Kaizen: la técnica (estructura de 
 
 | Tema | Decisión |
 |---|---|
-| Formulario | Su Jotform actual, incrustado. ID `260646326019052`. |
+| Formulario | Su Jotform actual, incrustado. ID `260646326019052`. En TEAM DAT va **después** de reservar en Calendly (ver «Reserva primero»). |
 | Precio | No se muestra: se explica en la llamada de valoración. |
 | Compromiso | Con condiciones: seguir el plan y las revisiones las primeras 8 semanas (plazo por confirmar). |
 | Pruebas | +50 clientes, −50 kg, y los casos de David, Ivan y Juan Pablo (con permiso). |

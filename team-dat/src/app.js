@@ -9,34 +9,115 @@
   function $(s, c) { return (c || d).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
 
-  /* ---------- Formulario Jotform ---------- */
-  (function mountForm() {
-    var slot = d.getElementById('form-slot');
-    if (!slot) return;
-    // Dentro de una vista previa enmarcada no se pueden incrustar formularios externos: mostramos un botón.
-    if (window.self !== window.top) {
-      slot.classList.add('is-link');
-      slot.innerHTML = '<p>Pulsa el botón para abrir la solicitud.</p>' +
-        '<a class="btn" href="' + FORM_URL + '" target="_blank" rel="noopener">Abrir la solicitud</a>';
-      return;
+  /* ---------- Paso 1: reservar llamada (Calendly) · Paso 2: solicitud (Jotform) ----------
+     El formulario no aparece hasta que Calendly confirma la reserva, para que nadie
+     rellene la solicitud sin haber reservado. */
+  (function bookingFlow() {
+    var card = d.getElementById('reserva');
+    if (!card) return;
+    var CAL_URL = 'https://calendly.com/withdavidalzas/30min';
+    var CAL_ORIGIN = 'https://calendly.com';
+    var KEY = 'tdat-llamada-reservada', DAYS = 14;
+    var framed = window.self !== window.top;
+    var calSlot = d.getElementById('cal-slot'), formSlot = d.getElementById('form-slot');
+    var stepCal = d.getElementById('step-cal'), stepForm = d.getElementById('step-form');
+    var doneWrap = d.getElementById('cal-done-wrap'), calFrame = null, formMounted = false;
+
+    // Los parámetros de campaña (utm_source=instagram…) viajan a Calendly y a Jotform
+    function utm() {
+      var out = [];
+      try {
+        var q = new URLSearchParams(location.search);
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+          var v = q.get(k); if (v) out.push(k + '=' + encodeURIComponent(v));
+        });
+      } catch (e) { /* navegador antiguo */ }
+      return out;
     }
-    var iframe = d.createElement('iframe');
-    iframe.id = 'JotFormIFrame-' + FORM_ID;
-    iframe.title = 'Solicitud TEAM DAT';
-    iframe.allow = 'geolocation; microphone; camera; fullscreen';
-    iframe.setAttribute('scrolling', 'no');
-    iframe.loading = 'lazy';
-    iframe.src = FORM_URL;
-    slot.appendChild(iframe);
-    // El script oficial de Jotform ajusta la altura y reenvía los parámetros de la URL
-    // (por ejemplo utm_source=instagram). Si no carga, los añadimos nosotros.
-    var s = d.createElement('script');
-    s.src = 'https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js';
-    s.onload = function () {
-      if (window.jotformEmbedHandler) window.jotformEmbedHandler("iframe[id='JotFormIFrame-" + FORM_ID + "']", 'https://form.jotform.com/');
-    };
-    s.onerror = function () { if (location.search) iframe.src = FORM_URL + location.search; };
-    d.body.appendChild(s);
+    function remember() { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) { /* sin almacenamiento */ } }
+    function remembered() {
+      try { var t = +localStorage.getItem(KEY); return t > 0 && Date.now() - t < DAYS * 864e5; } catch (e) { return false; }
+    }
+    function refresh() { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }
+    function goTo(el) {
+      if (typeof lenis !== 'undefined' && lenis) lenis.scrollTo(el, { offset: -84, duration: 1.1 });
+      else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    function mountForm() {
+      if (formMounted) return;
+      formMounted = true;
+      var q = utm(), url = FORM_URL + (q.length ? '?' + q.join('&') : '');
+      // Dentro de una vista previa enmarcada no se pueden incrustar formularios externos: mostramos un botón.
+      if (framed) {
+        formSlot.classList.add('is-link');
+        formSlot.innerHTML = '<p>Pulsa el botón para abrir la solicitud.</p>' +
+          '<a class="btn" href="' + url + '" target="_blank" rel="noopener">Abrir la solicitud</a>';
+        return;
+      }
+      var iframe = d.createElement('iframe');
+      iframe.id = 'JotFormIFrame-' + FORM_ID;
+      iframe.title = 'Solicitud TEAM DAT';
+      iframe.allow = 'geolocation; microphone; camera; fullscreen';
+      iframe.setAttribute('scrolling', 'no');
+      iframe.src = FORM_URL;
+      formSlot.appendChild(iframe);
+      // El script oficial de Jotform ajusta la altura y reenvía los parámetros de campaña.
+      // Si no carga, los añadimos nosotros.
+      var s = d.createElement('script');
+      s.src = 'https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js';
+      s.onload = function () {
+        if (window.jotformEmbedHandler) window.jotformEmbedHandler("iframe[id='JotFormIFrame-" + FORM_ID + "']", 'https://form.jotform.com/');
+      };
+      s.onerror = function () { if (q.length) iframe.src = url; };
+      d.body.appendChild(s);
+    }
+
+    function showForm(scroll) {
+      card.setAttribute('data-step', '2');
+      stepCal.hidden = true;
+      stepForm.hidden = false;
+      var s1 = d.getElementById('st-1'), s2 = d.getElementById('st-2');
+      s1.removeAttribute('aria-current'); s1.classList.add('is-done');
+      s2.setAttribute('aria-current', 'step');
+      d.getElementById('form-time').textContent = '2 min';
+      mountForm();
+      setTimeout(refresh, 80);
+      if (scroll) setTimeout(function () { goTo(card); }, 120);
+    }
+
+    function mountCal() {
+      var q = ['embed_domain=' + encodeURIComponent(location.hostname || 'localhost'), 'embed_type=Inline',
+        'hide_event_type_details=1', 'hide_gdpr_banner=1'].concat(utm());
+      if (framed) {
+        calSlot.classList.add('is-link');
+        calSlot.innerHTML = '<p>Elige día y hora para tu llamada de valoración.</p>' +
+          '<a class="btn" id="cal-btn" href="' + CAL_URL + (utm().length ? '?' + utm().join('&') : '') + '" target="_blank" rel="noopener">Reservar mi llamada</a>';
+        d.getElementById('cal-btn').addEventListener('click', offerDone);
+        return;
+      }
+      calFrame = d.createElement('iframe');
+      calFrame.title = 'Reserva tu llamada de valoración';
+      calFrame.loading = 'lazy';
+      calFrame.src = CAL_URL + '?' + q.join('&');
+      calSlot.appendChild(calFrame);
+    }
+
+    // Si la reserva se hace en otra pestaña no podemos detectarla: entonces sí damos paso manual.
+    function offerDone() { setTimeout(function () { doneWrap.hidden = false; }, 1200); }
+    d.getElementById('cal-open').addEventListener('click', offerDone);
+    d.getElementById('cal-done').addEventListener('click', function () { remember(); showForm(true); });
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== CAL_ORIGIN || !e.data || typeof e.data.event !== 'string') return;
+      if (e.data.event === 'calendly.event_scheduled') { remember(); showForm(true); }
+      else if (e.data.event === 'calendly.page_height' && calFrame && e.data.payload) {
+        var h = parseInt(e.data.payload.height, 10);
+        if (h > 300 && h < 4000) { calFrame.style.height = h + 'px'; refresh(); }
+      }
+    });
+
+    if (remembered()) showForm(false); else mountCal();
   })();
 
   /* ---------- Las 52 semanas ---------- */
