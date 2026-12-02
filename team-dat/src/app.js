@@ -39,6 +39,20 @@
       try { var t = +localStorage.getItem(KEY); return t > 0 && Date.now() - t < DAYS * 864e5; } catch (e) { return false; }
     }
     function refresh() { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }
+    // Círculo de «Cargando…» como en la web actual; se quita cuando el contenido está listo
+    function loader(slot, text) {
+      var el = d.createElement('div');
+      el.className = 'embed-load'; el.setAttribute('role', 'status');
+      el.innerHTML = '<span class="spin" aria-hidden="true"></span><p>' + text + '</p>';
+      slot.appendChild(el);
+      var off = false;
+      return function () {
+        if (off) return; off = true;
+        el.classList.add('is-off');
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 600);
+      };
+    }
+    var calReady = null, formReady = null;
     function goTo(el) {
       if (typeof lenis !== 'undefined' && lenis) lenis.scrollTo(el, { offset: -84, duration: 1.1 });
       else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -61,6 +75,10 @@
       iframe.allow = 'geolocation; microphone; camera; fullscreen';
       iframe.setAttribute('scrolling', 'no');
       iframe.src = FORM_URL;
+      formReady = loader(formSlot, 'Cargando formulario…');
+      // El script de Jotform cambia el iframe por una copia: escuchamos la carga en el contenedor
+      formSlot.addEventListener('load', function () { setTimeout(formReady, 300); }, true);
+      setTimeout(formReady, 8000);
       formSlot.appendChild(iframe);
       // El script oficial de Jotform ajusta la altura y reenvía los parámetros de campaña.
       // Si no carga, los añadimos nosotros.
@@ -100,6 +118,16 @@
       calFrame.title = 'Reserva tu llamada de valoración';
       calFrame.loading = 'lazy';
       calFrame.src = CAL_URL + '?' + q.join('&');
+      calReady = loader(calSlot, 'Cargando calendario…');
+      // Calendly avisa cuando ha pintado el calendario; por si no llega el aviso, se quita igualmente
+      calFrame.addEventListener('load', function () { setTimeout(calReady, 2500); });
+      // Red de seguridad: 8 s desde que el calendario entra en pantalla (carga en diferido)
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) { io.disconnect(); setTimeout(calReady, 8000); }
+        });
+        io.observe(calSlot);
+      } else setTimeout(calReady, 8000);
       calSlot.appendChild(calFrame);
     }
 
@@ -109,11 +137,15 @@
     d.getElementById('cal-done').addEventListener('click', function () { remember(); showForm(true); });
 
     window.addEventListener('message', function (e) {
+      // Jotform avisa cuando el formulario está listo («formSettled» / «setHeight»)
+      if (formReady && /^https:\/\/([a-z0-9-]+\.)*jotform\.com$/.test(e.origin) && typeof e.data === 'string' &&
+          (e.data.indexOf('formSettled') === 0 || e.data.indexOf('setHeight') === 0)) { formReady(); return; }
       if (e.origin !== CAL_ORIGIN || !e.data || typeof e.data.event !== 'string') return;
       if (e.data.event === 'calendly.event_scheduled') { remember(); showForm(true); }
+      else if (e.data.event === 'calendly.event_type_viewed' && calReady) calReady();
       else if (e.data.event === 'calendly.page_height' && calFrame && e.data.payload) {
         var h = parseInt(e.data.payload.height, 10);
-        if (h > 300 && h < 4000) { calFrame.style.height = h + 'px'; refresh(); }
+        if (h > 300 && h < 4000) { calFrame.style.height = h + 'px'; if (calReady) calReady(); refresh(); }
       }
     });
 

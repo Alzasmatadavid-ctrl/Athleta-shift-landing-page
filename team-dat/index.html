@@ -513,8 +513,8 @@ a{color:inherit}
 .pledge p{margin:12px 0 0;font-size:17px;line-height:1.5;color:#E2E5F0}
 .pledge p strong{color:#fff}
 .pledge small{display:block;margin-top:10px;color:var(--muted);font-size:13px}
-.form-card{position:relative;background:var(--night-2);border:1px solid rgba(169,195,255,.34);border-radius:8px;box-shadow:0 50px 140px -40px rgba(43,99,214,.75),0 0 0 6px rgba(43,99,214,.08);overflow:hidden}
-.form-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.form-card{position:relative}
+.form-head{padding:0 4px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .form-time{flex:none;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ice);display:flex;align-items:center;gap:8px}
 .form-time::before{content:"";width:7px;height:7px;border-radius:50%;background:#59D38C;box-shadow:0 0 0 4px rgba(89,211,140,.18)}
 .steps{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;min-width:0}
@@ -526,28 +526,36 @@ a{color:inherit}
 .st.is-done .st-n{background:rgba(89,211,140,.16);border-color:rgba(89,211,140,.6);color:#59D38C;font-size:0}
 .st.is-done .st-n::after{content:"";width:9px;height:5px;border:solid #59D38C;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 .step-panel[hidden]{display:none}
-.step-intro{margin:0;padding:16px 22px;font-size:15px;line-height:1.5;color:var(--soft);border-bottom:1px solid var(--line)}
-.cal-slot{background:#fff;min-height:240px}
-.cal-slot iframe{display:block;width:100%;height:700px;border:0}
-.nojs{margin:0;padding:24px;color:var(--night)}
-.nojs a{color:var(--blue)}
-#form-slot{min-height:220px;background:#000}
-#form-slot iframe{display:block;width:100%;min-height:640px;border:0}
+.step-intro{margin:0 0 16px;padding:0 4px;font-size:15px;line-height:1.5;color:var(--soft)}
+.bezel{position:relative;padding:12px;border-radius:22px;background:radial-gradient(120% 96% at 0% 0%,rgba(76,125,240,.07) 0%,rgba(76,125,240,.018) 26%,rgba(0,0,0,0) 58%),linear-gradient(180deg,#10131c 0%,#0b0d14 52%,#08090d 100%);border:1px solid rgba(109,156,255,.16);box-shadow:inset 0 1px 0 0 rgba(160,196,255,.13),inset 0 0 0 1px rgba(109,156,255,.04),0 3px 10px rgba(0,0,0,.45),0 26px 60px rgba(0,0,0,.55),0 70px 130px -36px rgba(0,0,0,.8),0 0 44px rgba(109,156,255,.08),0 0 140px -26px rgba(109,156,255,.1)}
+.embed{position:relative;border-radius:14px;overflow:hidden;background:#0d0d0d;min-height:240px}
+/* Calendly gratuito no admite colores propios: se invierte para que quede oscuro como el formulario */
+.cal-slot iframe{display:block;width:100%;height:640px;border:0;background:#fff;filter:invert(.95) hue-rotate(180deg)}
+#form-slot{background:#000}
+#form-slot iframe{display:block;width:100%;min-height:900px;border:0;background:transparent}
+.embed-load{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0c0c0c;transition:opacity .5s ease;pointer-events:none}
+.embed-load.is-off{opacity:0}
+.embed-load p{margin:0;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.spin{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.12);border-top-color:var(--ice);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.nojs{margin:0;padding:28px 20px;color:var(--soft);text-align:center}
+.nojs a{color:var(--ice)}
 #form-slot.is-link,.cal-slot.is-link{background:transparent;display:grid;place-items:center;align-content:center;text-align:center;min-height:0;padding:56px 24px;gap:16px}
 #form-slot.is-link p,.cal-slot.is-link p{margin:0;color:var(--soft);max-width:36ch;font-size:15.5px}
-.booked{display:flex;align-items:flex-start;gap:14px;padding:16px 22px;background:rgba(89,211,140,.07);border-bottom:1px solid rgba(89,211,140,.22)}
+.booked{display:flex;align-items:flex-start;gap:14px;margin:0 0 16px;padding:14px 16px;border-radius:14px;background:rgba(89,211,140,.07);border:1px solid rgba(89,211,140,.24)}
 .booked-ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(89,211,140,.16);color:#59D38C}
 .booked-ic svg{width:15px;height:15px}
 .booked p{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}
 .booked b{color:var(--text);font-weight:600}
 .link-btn{padding:0;border:0;background:none;font:inherit;color:var(--ice);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .link-btn:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
-.form-foot{padding:14px 22px 18px;font-size:13px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line)}
+.form-foot{margin:20px 0 0;padding:0 8px;text-align:center;font-size:13.5px;line-height:1.7;color:var(--muted)}
 .form-foot a{color:var(--ice)}
 .closing{margin-top:clamp(84px,11vw,150px);text-align:center}
 .closing .display{font-size:clamp(42px,8.4vw,128px)}
 @media (max-width:960px){.offer-grid{grid-template-columns:minmax(0,1fr);margin-top:-7vh}.form-card{order:-1}.summit-view{min-height:84svh;padding-bottom:36vh}}
-@media (max-width:560px){.form-head{padding:14px 16px}.steps{flex-direction:column;align-items:flex-start;gap:8px}.st{font-size:13.5px;gap:9px}.st+.st::before{display:none}.st-n{width:24px;height:24px}.step-intro,.booked{padding:14px 16px}.form-time{display:none}.cal-slot iframe{height:1040px}}
+@media (max-width:560px){.form-head{padding:0 2px 16px}.steps{flex-direction:column;align-items:flex-start;gap:8px}.st{font-size:13.5px;gap:9px}.st+.st::before{display:none}.st-n{width:24px;height:24px}.step-intro{padding:0 2px}.form-time{display:none}}
 
 /* Pie */
 .foot{background:var(--night);border-top:1px solid var(--line);padding-block:30px calc(30px + env(safe-area-inset-bottom,0px))}
@@ -984,15 +992,15 @@ a{color:inherit}
           </div>
           <div class="step-panel" id="step-cal">
             <p class="step-intro" data-e="e197">Elige día y hora. Te llamo yo al teléfono que indiques al reservar.</p>
-            <div class="cal-slot" id="cal-slot">
+            <div class="bezel"><div class="embed cal-slot" id="cal-slot">
               <noscript><p class="nojs">1. <a href="https://calendly.com/withdavidalzas/30min">Reserva tu llamada</a> · 2. <a href="https://form.jotform.com/260646326019052">Completa tu solicitud</a></p></noscript>
-            </div>
-            <div class="form-foot">¿No se carga el calendario? <a id="cal-open" href="https://calendly.com/withdavidalzas/30min" target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a>.<span id="cal-done-wrap" hidden> Cuando hayas reservado, <button type="button" class="link-btn" id="cal-done">continúa con tu solicitud</button>.</span></div>
+            </div></div>
+            <p class="form-foot">¿No se carga el calendario? <a id="cal-open" href="https://calendly.com/withdavidalzas/30min" target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a>.<span id="cal-done-wrap" hidden> Cuando hayas reservado, <button type="button" class="link-btn" id="cal-done">continúa con tu solicitud</button>.</span></p>
           </div>
           <div class="step-panel" id="step-form" hidden>
             <div class="booked" role="status"><span class="booked-ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><b data-e="e198">Llamada reservada.</b> <span data-e="e199">Te llegará la confirmación por email. Último paso: cuéntame tu caso en 2 minutos.</span></p></div>
-            <div id="form-slot"></div>
-            <div class="form-foot">¿No se carga? <a href="https://form.jotform.com/260646326019052" target="_blank" rel="noopener">Abre la solicitud en una pestaña nueva</a>. Tus datos solo se usan para valorar tu caso.</div>
+            <div class="bezel"><div class="embed" id="form-slot"></div></div>
+            <p class="form-foot">¿No se carga? <a href="https://form.jotform.com/260646326019052" target="_blank" rel="noopener">Abre la solicitud en una pestaña nueva</a>. Tus datos solo se usan para valorar tu caso.</p>
           </div>
         </div>
       </div>
@@ -1060,6 +1068,20 @@ a{color:inherit}
       try { var t = +localStorage.getItem(KEY); return t > 0 && Date.now() - t < DAYS * 864e5; } catch (e) { return false; }
     }
     function refresh() { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }
+    // Círculo de «Cargando…» como en la web actual; se quita cuando el contenido está listo
+    function loader(slot, text) {
+      var el = d.createElement('div');
+      el.className = 'embed-load'; el.setAttribute('role', 'status');
+      el.innerHTML = '<span class="spin" aria-hidden="true"></span><p>' + text + '</p>';
+      slot.appendChild(el);
+      var off = false;
+      return function () {
+        if (off) return; off = true;
+        el.classList.add('is-off');
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 600);
+      };
+    }
+    var calReady = null, formReady = null;
     function goTo(el) {
       if (typeof lenis !== 'undefined' && lenis) lenis.scrollTo(el, { offset: -84, duration: 1.1 });
       else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -1082,6 +1104,10 @@ a{color:inherit}
       iframe.allow = 'geolocation; microphone; camera; fullscreen';
       iframe.setAttribute('scrolling', 'no');
       iframe.src = FORM_URL;
+      formReady = loader(formSlot, 'Cargando formulario…');
+      // El script de Jotform cambia el iframe por una copia: escuchamos la carga en el contenedor
+      formSlot.addEventListener('load', function () { setTimeout(formReady, 300); }, true);
+      setTimeout(formReady, 8000);
       formSlot.appendChild(iframe);
       // El script oficial de Jotform ajusta la altura y reenvía los parámetros de campaña.
       // Si no carga, los añadimos nosotros.
@@ -1121,6 +1147,16 @@ a{color:inherit}
       calFrame.title = 'Reserva tu llamada de valoración';
       calFrame.loading = 'lazy';
       calFrame.src = CAL_URL + '?' + q.join('&');
+      calReady = loader(calSlot, 'Cargando calendario…');
+      // Calendly avisa cuando ha pintado el calendario; por si no llega el aviso, se quita igualmente
+      calFrame.addEventListener('load', function () { setTimeout(calReady, 2500); });
+      // Red de seguridad: 8 s desde que el calendario entra en pantalla (carga en diferido)
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) { io.disconnect(); setTimeout(calReady, 8000); }
+        });
+        io.observe(calSlot);
+      } else setTimeout(calReady, 8000);
       calSlot.appendChild(calFrame);
     }
 
@@ -1130,11 +1166,15 @@ a{color:inherit}
     d.getElementById('cal-done').addEventListener('click', function () { remember(); showForm(true); });
 
     window.addEventListener('message', function (e) {
+      // Jotform avisa cuando el formulario está listo («formSettled» / «setHeight»)
+      if (formReady && /^https:\/\/([a-z0-9-]+\.)*jotform\.com$/.test(e.origin) && typeof e.data === 'string' &&
+          (e.data.indexOf('formSettled') === 0 || e.data.indexOf('setHeight') === 0)) { formReady(); return; }
       if (e.origin !== CAL_ORIGIN || !e.data || typeof e.data.event !== 'string') return;
       if (e.data.event === 'calendly.event_scheduled') { remember(); showForm(true); }
+      else if (e.data.event === 'calendly.event_type_viewed' && calReady) calReady();
       else if (e.data.event === 'calendly.page_height' && calFrame && e.data.payload) {
         var h = parseInt(e.data.payload.height, 10);
-        if (h > 300 && h < 4000) { calFrame.style.height = h + 'px'; refresh(); }
+        if (h > 300 && h < 4000) { calFrame.style.height = h + 'px'; if (calReady) calReady(); refresh(); }
       }
     });
 

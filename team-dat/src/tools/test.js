@@ -35,6 +35,8 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   const f1 = await p.evaluate(() => ({ form: (document.querySelector('#form-slot iframe') || {}).src || '', cal: document.getElementById('step-cal').hidden, step: document.getElementById('reserva').dataset.step, cur: document.getElementById('st-2').getAttribute('aria-current'), done: document.getElementById('st-1').classList.contains('is-done') }));
   ok('paso 2: tras reservar aparece el formulario Jotform', f1.form.includes('260646326019052') && f1.cal && f1.step === '2' && f1.cur === 'step' && f1.done, f1);
   ok('utm_source llega al formulario', f1.form.includes('utm_source=instagram'));
+  await wait(p, 3500);
+  ok('el círculo «Cargando formulario…» desaparece al cargar', await p.evaluate(() => !document.querySelector('#form-slot .embed-load')));
   await p.reload({ waitUntil: 'domcontentloaded' }); await wait(p, 1500);
   ok('al volver a la página recuerda la reserva (paso 2)', await p.evaluate(() => !document.getElementById('step-form').hidden && !!document.querySelector('#form-slot iframe') && !document.querySelector('#cal-slot iframe')));
   await p.evaluate(() => localStorage.clear()); await p.goto(URL + '?utm_source=instagram', { waitUntil: 'domcontentloaded' }); await wait(p, 2500);
@@ -76,6 +78,9 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   await p.click('.top .btn'); await wait(p, 2600);
   const anch = await p.evaluate(() => Math.round(document.querySelector('#aplicar').getBoundingClientRect().top));
   ok('el botón "Empezar" lleva al formulario', Math.abs(anch) < 90, anch);
+  await scrollTo(p, "document.querySelector('#reserva').getBoundingClientRect().top + scrollY - 90"); await wait(p, 7000);
+  const calOk = await p.evaluate(() => ({ load: !!document.querySelector('#cal-slot .embed-load'), h: Math.round(document.querySelector('#cal-slot iframe').getBoundingClientRect().height), filtro: getComputedStyle(document.querySelector('#cal-slot iframe')).filter }));
+  ok('calendario: se quita «Cargando calendario…», se ajusta su altura y va en oscuro', !calOk.load && calOk.h > 400 && /invert/.test(calOk.filtro), calOk);
   ok('fondo de la cumbre cargado', await p.evaluate(() => document.querySelector('.summit-plate').classList.contains('is-ready')));
   await ctx.close();
 
