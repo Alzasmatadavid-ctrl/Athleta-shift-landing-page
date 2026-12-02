@@ -194,7 +194,7 @@ a{color:inherit}
   .case,.figs>div{animation:float 7s ease-in-out infinite alternate}
   .case:nth-child(2),.figs>div:nth-child(2){animation-duration:8.4s;animation-delay:-3s}
   .case:nth-child(3){animation-duration:7.6s;animation-delay:-5.2s}
-  .pain-list li,.pack-list li{animation:floatg 7s ease-in-out infinite alternate}
+  .pain-list li,.pack-list li,.bd{animation:floatg 7s ease-in-out infinite alternate}
   .pain-list li::before,.pack-list li::before{animation:edge 6s ease-in-out infinite}
   .pain-list li:nth-child(2)::before,.pack-list li:nth-child(2)::before{animation-delay:-1s}
   .pain-list li:nth-child(3)::before,.pack-list li:nth-child(3)::before{animation-delay:-2s}
@@ -310,26 +310,51 @@ a{color:inherit}
 
 /* 4 · Mecanismo: gráfico */
 .mech{background:var(--night-2);border-top:1px solid var(--line)}
-.mech-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center;margin-top:60px}
-.chart{position:relative;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,rgba(17,25,54,.7),rgba(10,14,27,.4));padding:44px 22px 20px}
-.chart svg{display:block;width:100%;height:auto;overflow:visible}
-.chart .ax{position:absolute;font-family:var(--f-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.chart .ax-y{left:22px;top:18px}
-.chart .ax-x{right:22px;bottom:16px}
-.chart .tagc{position:absolute;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:3px 7px;border-radius:3px;background:rgba(10,14,27,.72)}
-.tag-old{left:27%;top:11%;color:#E0A79D}
-.tag-new{right:4%;bottom:21%;color:var(--ice)}
-.chart-cap{margin:16px 0 0;font-size:13px;color:var(--muted)}
-.yo{fill:none;stroke:#C7867B;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;opacity:.9}
-.kz{fill:none;stroke:var(--blue-hi);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;filter:drop-shadow(0 0 10px rgba(76,125,240,.7))}
-.vs{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.vs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:17px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.4}
-.vs li>span:first-child{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(183,120,110,.8);text-decoration-thickness:1.5px}
-.vs li>span:last-child{color:#fff;font-weight:500}
-.vs .vs-head{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;padding:12px 0}
-.vs .vs-head span:first-child{text-decoration:none;color:#C98F86}
-.vs .vs-head span:last-child{color:var(--ice);font-weight:500}
-@media (max-width:900px){.mech-grid{grid-template-columns:minmax(0,1fr)}}
+/* La diferencia: la estrategia como una suma (objetivo + punto de partida + día a día = tu estrategia) */
+.mech-sub{margin:clamp(56px,7vw,84px) 0 26px;font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ice)}
+.build{--g:40px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.bd{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px 24px 26px;border-radius:20px;background:var(--fl-bg);box-shadow:var(--fl-sh)}
+.bd h3{margin:0;font-size:clamp(20px,1.7vw,23px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.bd p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.bd-k{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(169,195,255,.32);background:rgba(5,7,13,.55);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--ice)}
+.bd-k .tri-mark{height:13px;width:auto;fill:none;stroke:#fff;stroke-width:9}
+.bd-out{background:linear-gradient(160deg,#3B6FE0 0%,#2453BE 48%,#16357F 100%);box-shadow:0 0 0 1px rgba(214,224,255,.35) inset,0 34px 70px -30px rgba(0,0,0,.9),0 26px 80px -26px rgba(43,99,214,.95)}
+.bd-out p{color:rgba(255,255,255,.86)}
+.bd-out .bd-k{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.12)}
+/* Signos + y = entre tarjetas (decorativos: no se leen en voz alta) */
+.bd::after,.bd-out::before{position:absolute;z-index:2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--night-2);border:1px solid rgba(169,195,255,.4);font-family:var(--f-mono);font-size:17px;line-height:1;color:var(--ice);box-shadow:0 0 0 6px var(--night-2)}
+.bd:not(.bd-out):not(:nth-child(3))::after{content:"+";content:"+" / "";right:calc(var(--g) / -2);top:50%;transform:translate(50%,-50%)}
+.bd-out::before{content:"=";content:"=" / "";left:calc(var(--g) / -2);top:50%;transform:translate(-50%,-50%)}
+.bd:nth-child(3)::after{content:none}
+.vs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:clamp(56px,7vw,88px)}
+.vs-card{border-radius:20px;padding:26px 28px 14px}
+.vs-old{background:rgba(214,224,255,.025);box-shadow:0 0 0 1px var(--line) inset}
+.vs-new{background:var(--fl-bg);box-shadow:var(--fl-sh),0 0 0 1px rgba(169,195,255,.28) inset}
+.vs-t{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.vs-old .vs-t{color:#C98F86}
+.vs-new .vs-t{color:var(--ice)}
+.vs-t .tri-mark{height:12px;width:auto;fill:none;stroke:var(--ice);stroke-width:9}
+.vs-card ul{list-style:none;margin:0;padding:0}
+.vs-card li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;font-size:16px;line-height:1.45}
+.vs-card li+li{border-top:1px solid var(--line)}
+.vs-card li::before{content:"";width:22px;height:22px;margin-top:-1px;border-radius:50%;background-position:center;background-repeat:no-repeat;background-size:20px}
+.vs-old li{color:var(--muted)}
+.vs-old li::before{border:1px solid rgba(201,143,134,.45);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 7l6 6M13 7l-6 6' stroke='%23C98F86' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+.vs-new li{color:#fff;font-weight:500}
+.vs-new li::before{border:1px solid rgba(169,195,255,.55);background-color:rgba(43,99,214,.25);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.4' fill='none' stroke='%23A9C3FF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (max-width:1100px){
+  .build{grid-template-columns:repeat(3,minmax(0,1fr));--g:32px}
+  .bd-out{grid-column:1 / -1}
+  .bd-out::before{left:50%;top:calc(var(--g) / -2);transform:translate(-50%,-50%)}
+}
+@media (max-width:760px){
+  .build{grid-template-columns:minmax(0,1fr);--g:30px}
+  .bd{padding:20px 20px 22px}
+  .bd:not(.bd-out):not(:nth-child(3))::after{right:auto;left:50%;top:auto;bottom:calc(var(--g) / -2);transform:translate(-50%,50%)}
+  .vs2{grid-template-columns:minmax(0,1fr);gap:18px}
+  .vs-card{padding:22px 20px 10px}
+  .vs-card li{font-size:15.5px}
+}
 
 /* 5 · El ascenso */
 .ascent{position:relative;background:var(--night-2);padding-block:var(--sec)}
@@ -709,33 +734,38 @@ a{color:inherit}
   <section class="sec mech" id="metodo">
     <div class="wrap">
       <p class="eyebrow" data-e="e49">La diferencia</p>
-      <h2 class="h2 rv" data-e="e50">No es una plantilla. <em>Es tu estrategia.</em></h2>
-      <p class="lead rv" data-e="e51">La diferencia no está en entrenar más ni en comer menos. Está en hacer lo que tú necesitas y ajustarlo con datos.</p>
-      <div class="mech-grid">
-        <div>
-          <div class="chart" id="chart">
-            <span class="ax ax-y" data-e="e52">Grasa corporal ↑</span>
-            <span class="ax ax-x" data-e="e53">Tiempo →</span>
-            <span class="tagc tag-old" data-e="e54">Plan genérico</span>
-            <span class="tagc tag-new" data-e="e55">Tu estrategia</span>
-            <svg viewBox="0 0 720 400" role="img" aria-label="Ilustración: un plan genérico baja rápido y rebota; una estrategia ajustada en cada revisión baja poco a poco y se mantiene.">
-              <g stroke="rgba(214,224,255,.09)" stroke-width="1"><path d="M30 84H700M30 174H700M30 264H700M30 354H700"/></g>
-              <path class="yo" pathLength="1" d="M30 138 C 62 138, 80 330, 122 330 S 192 95, 236 95 S 302 319, 346 319 S 420 84, 466 84 S 536 311, 580 311 S 660 89, 698 84"/>
-              <path class="kz" pathLength="1" d="M30 138 H80 L104 165 H154 L178 192 H228 L252 219 H302 L326 246 H376 L400 273 H450 L474 300 H524 L548 327 H598 L622 354 H698"/>
-              <g id="chart-dots" fill="#05070D" stroke="#A9C3FF" stroke-width="3"><circle cx="104" cy="165" r="6.5"/><circle cx="178" cy="192" r="6.5"/><circle cx="252" cy="219" r="6.5"/><circle cx="326" cy="246" r="6.5"/><circle cx="400" cy="273" r="6.5"/><circle cx="474" cy="300" r="6.5"/><circle cx="548" cy="327" r="6.5"/><circle cx="622" cy="354" r="6.5"/></g>
-              <circle cx="30" cy="138" r="7" fill="#F2F0EA"/>
-            </svg>
-          </div>
-          <p class="chart-cap" data-e="e56">Ilustración del concepto, no son datos de clientes. Cada punto azul es una revisión con ajustes.</p>
+      <h2 class="h2 rv" data-e="e50">Empezamos por ti, <em>no por un plan.</em></h2>
+      <p class="lead rv" data-e="e51">Antes de decirte qué entrenar o qué comer, entendemos tu situación. Todo lo demás se construye a partir de ahí.</p>
+
+      <p class="mech-sub" id="build-t" data-e="e200">Cómo se construye tu estrategia</p>
+      <ol class="build" aria-labelledby="build-t">
+        <li class="bd"><span class="bd-k" aria-hidden="true">01</span><h3 data-e="e201">Tu objetivo</h3><p data-e="e202">Perder grasa, ganar músculo o las dos cosas. Marca el rumbo de todo lo demás.</p></li>
+        <li class="bd"><span class="bd-k" aria-hidden="true">02</span><h3 data-e="e203">Tu punto de partida</h3><p data-e="e204">Tu historial, lo que ya has probado y cómo responde tu cuerpo.</p></li>
+        <li class="bd"><span class="bd-k" aria-hidden="true">03</span><h3 data-e="e205">Tu día a día</h3><p data-e="e206">Tu trabajo, tus horarios y los días que de verdad puedes entrenar.</p></li>
+        <li class="bd bd-out"><span class="bd-k" aria-hidden="true"><svg class="tri-mark" viewBox="0 0 160 81" aria-hidden="true" focusable="false"><path d="M37 2.2H72L54 21H106L88 2.2H157.5L80 78L2.5 2.2Z"/></svg></span><h3 data-e="e207">Tu estrategia</h3><p data-e="e208">Entrenamiento y alimentación diseñados para ti y ajustados con tus datos en cada revisión.</p></li>
+      </ol>
+
+      <div class="vs2">
+        <div class="vs-card vs-old">
+          <p class="vs-t" data-e="e57">Un plan genérico</p>
+          <ul>
+            <li data-e="e59">El mismo plan para todos</li>
+            <li data-e="e61">Dietas extremas y alimentos prohibidos</li>
+            <li data-e="e63">Entrenar sin un rumbo claro</li>
+            <li data-e="e65">Un PDF y te quedas solo</li>
+            <li data-e="e67">Volver a empezar cada lunes</li>
+          </ul>
         </div>
-        <ul class="vs">
-          <li class="vs-head"><span data-e="e57">Plan genérico</span><span data-e="e58">Team DAT</span></li>
-          <li><span data-e="e59">El mismo plan para todos</span><span data-e="e60">Una estrategia según tu objetivo y tu punto de partida</span></li>
-          <li><span data-e="e61">Dietas extremas y prohibiciones</span><span data-e="e62">Alimentación flexible que encaja en tu vida</span></li>
-          <li><span data-e="e63">Entrenar sin dirección</span><span data-e="e64">Planificación con progresión y objetivos claros</span></li>
-          <li><span data-e="e65">Un PDF y te quedas solo</span><span data-e="e66">Seguimiento 1 a 1 y ajustes en cada revisión</span></li>
-          <li><span data-e="e67">Empezar de cero cada lunes</span><span data-e="e68">Una transformación que puedes mantener</span></li>
-        </ul>
+        <div class="vs-card vs-new">
+          <p class="vs-t"><svg class="tri-mark" viewBox="0 0 160 81" aria-hidden="true" focusable="false"><path d="M37 2.2H72L54 21H106L88 2.2H157.5L80 78L2.5 2.2Z"/></svg><span data-e="e58">Tu estrategia en Team DAT</span></p>
+          <ul>
+            <li data-e="e60">Un plan hecho para ti, no copiado de otro</li>
+            <li data-e="e62">Alimentación flexible que encaja en tu vida</li>
+            <li data-e="e64">Planificación con progresión y objetivos claros</li>
+            <li data-e="e66">Seguimiento 1 a 1 y ajustes en cada revisión</li>
+            <li data-e="e68">Una transformación que puedes mantener</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -1424,7 +1454,7 @@ a{color:inherit}
     gsap.from(el, { y: 40, opacity: 0, duration: 0.95, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
   // Listas en cascada
-  [['.pain-list', 'li'], ['.pack-list', 'li'], ['.vs', 'li'], ['.path', 'li']].forEach(function (p) {
+  [['.pain-list', 'li'], ['.pack-list', 'li'], ['.build', 'li'], ['.vs2', '.vs-card'], ['.path', 'li']].forEach(function (p) {
     var box = $(p[0]);
     if (!box) return;
     gsap.from($$(p[1], box), { y: 28, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: box, start: 'top 86%', once: true } });
@@ -1480,18 +1510,6 @@ a{color:inherit}
     el.textContent = pre + '0';
     gsap.to(o, { v: to, duration: 1.4, ease: 'power2.out', onUpdate: function () { el.textContent = pre + Math.round(o.v); }, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
-
-  // Gráfico: primero el rebote, luego el paso a paso
-  (function chart() {
-    var box = d.getElementById('chart');
-    if (!box) return;
-    var tl = gsap.timeline({ scrollTrigger: { trigger: box, start: 'top 75%', once: true } });
-    tl.fromTo('.yo', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power1.inOut' })
-      .from('.tag-old', { opacity: 0, duration: 0.3 }, 0.9)
-      .fromTo('.kz', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, ease: 'power1.inOut' }, 1.0)
-      .from('#chart-dots circle', { scale: 0, transformOrigin: 'center', duration: 0.3, stagger: 0.19, ease: 'back.out(3)' }, 1.15)
-      .from('.tag-new', { opacity: 0, duration: 0.3 }, 2.5);
-  })();
 
   // Los lunes: el contador sube y las semanas se tachan mientras bajas
   (function lunes() {

@@ -395,7 +395,7 @@
     gsap.from(el, { y: 40, opacity: 0, duration: 0.95, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
   // Listas en cascada
-  [['.pain-list', 'li'], ['.pack-list', 'li'], ['.vs', 'li'], ['.path', 'li']].forEach(function (p) {
+  [['.pain-list', 'li'], ['.pack-list', 'li'], ['.build', 'li'], ['.vs2', '.vs-card'], ['.path', 'li']].forEach(function (p) {
     var box = $(p[0]);
     if (!box) return;
     gsap.from($$(p[1], box), { y: 28, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: box, start: 'top 86%', once: true } });
@@ -451,18 +451,6 @@
     el.textContent = pre + '0';
     gsap.to(o, { v: to, duration: 1.4, ease: 'power2.out', onUpdate: function () { el.textContent = pre + Math.round(o.v); }, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
-
-  // Gráfico: primero el rebote, luego el paso a paso
-  (function chart() {
-    var box = d.getElementById('chart');
-    if (!box) return;
-    var tl = gsap.timeline({ scrollTrigger: { trigger: box, start: 'top 75%', once: true } });
-    tl.fromTo('.yo', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power1.inOut' })
-      .from('.tag-old', { opacity: 0, duration: 0.3 }, 0.9)
-      .fromTo('.kz', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, ease: 'power1.inOut' }, 1.0)
-      .from('#chart-dots circle', { scale: 0, transformOrigin: 'center', duration: 0.3, stagger: 0.19, ease: 'back.out(3)' }, 1.15)
-      .from('.tag-new', { opacity: 0, duration: 0.3 }, 2.5);
-  })();
 
   // Los lunes: el contador sube y las semanas se tachan mientras bajas
   (function lunes() {

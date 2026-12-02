@@ -16,7 +16,7 @@
 .tde-on [data-e]:focus{outline:2px solid var(--ice);outline-offset:3px}
 .tde-on [data-e].tde-dirty{outline:2px solid var(--dawn)}
 .tde-on .sticky-cta{display:none!important}
-.tde-on .pain-list li,.tde-on .pack-list li,.tde-on .case,.tde-on .figs>div{animation-play-state:paused}
+.tde-on .pain-list li,.tde-on .pack-list li,.tde-on .bd,.tde-on .case,.tde-on .figs>div{animation-play-state:paused}
 @media (max-width:860px){
   .tde-bar{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
   .tde-on .tde-bar{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
