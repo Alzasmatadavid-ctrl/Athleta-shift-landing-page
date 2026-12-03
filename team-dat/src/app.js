@@ -9,6 +9,34 @@
   function $(s, c) { return (c || d).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
 
+  /* ---------- Ir a una sección (sin Lenis: móvil, tableta o «reducir movimiento») ----------
+     El desplazamiento suave del navegador se cancela si algo cambia de tamaño por el camino
+     (p. ej. el calendario al cargarse). Al terminar se comprueba y, si no ha llegado, se completa. */
+  function smoothTo(el) {
+    var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0, tries = 0;
+    function off() { return el.getBoundingClientRect().top - pad; }
+    function go() { window.scrollTo({ top: Math.max(0, window.pageYOffset + off()), behavior: reduce ? 'auto' : 'smooth' }); }
+    function check() { if (Math.abs(off()) > 4 && tries++ < 3) { go(); wait(); } }
+    function wait() {
+      if ('onscrollend' in window) {
+        var done = false, h = function () { if (done) return; done = true; window.removeEventListener('scrollend', h); setTimeout(check, 60); };
+        window.addEventListener('scrollend', h); setTimeout(h, 2500);
+      } else setTimeout(check, 1400);
+    }
+    go(); wait();
+  }
+  d.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    if (typeof lenis !== 'undefined' && lenis) return; // con Lenis (escritorio) se encarga su propio manejador
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains('skip') || root.classList.contains('tde-on')) return;
+    var id = a.getAttribute('href'), el = id.length > 1 && d.querySelector(id);
+    if (!el) return;
+    ev.preventDefault();
+    if (history.replaceState) history.replaceState(null, '', id);
+    smoothTo(el);
+  });
+
   /* ---------- Paso 1: reservar llamada (Calendly) · Paso 2: solicitud (Jotform) ----------
      El formulario no aparece hasta que Calendly confirma la reserva, para que nadie
      rellene la solicitud sin haber reservado. */
@@ -55,7 +83,7 @@
     var calReady = null, formReady = null;
     function goTo(el) {
       if (typeof lenis !== 'undefined' && lenis) lenis.scrollTo(el, { offset: -84, duration: 1.1 });
-      else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      else smoothTo(el);
     }
 
     function mountForm() {

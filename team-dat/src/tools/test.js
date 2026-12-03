@@ -112,6 +112,18 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   await scrollTo(p, "document.querySelector('.figs').getBoundingClientRect().top + scrollY - 200"); await wait(p, 2600);
   ok('cifras (+50 / −50 kg) dentro de su tarjeta en móvil', await p.evaluate(() => [...document.querySelectorAll('.figs b')].every(b => b.scrollWidth <= b.clientWidth + 1)));
   ok('logo y enlaces del pie con zona táctil ≥ 44 px', await p.evaluate(() => ['.top .brand', '.foot .brand', '.foot a:not(.brand)'].every(s => document.querySelector(s).getBoundingClientRect().height >= 44)));
+  // Barra fija «Quiero mi estrategia» desde «La diferencia» (sin otros botones a la vista) → llega a la reserva
+  await scrollTo(p, "document.getElementById('metodo').getBoundingClientRect().top + scrollY + 300"); await wait(p, 1200);
+  ok('móvil: la barra fija está visible a mitad de página', await bar());
+  await p.locator('#sticky-cta a.btn').tap({ force: true }); await wait(p, 3500);
+  const sTop = await p.evaluate(() => Math.round(document.getElementById('aplicar').getBoundingClientRect().top));
+  ok('móvil: la barra fija lleva exactamente a la reserva', Math.abs(sTop - 76) <= 6, sTop);
+  // Botón «Reservar mi llamada» de las dudas (al final) → sube hasta la tarjeta del calendario
+  await scrollTo(p, "document.getElementById('dudas').getBoundingClientRect().top + scrollY - 300"); await wait(p, 1200);
+  await p.locator('#dudas a.btn[href="#reserva"]').tap({ force: true }); await wait(p, 3500);
+  const rTop = await p.evaluate(() => Math.round(document.getElementById('reserva').getBoundingClientRect().top));
+  ok('móvil: «Reservar mi llamada» (dudas) lleva exactamente al calendario', Math.abs(rTop - 76) <= 6, rTop);
+  ok('las dudas son la última sección, antes del pie', await p.evaluate(() => { const secs = [...document.querySelectorAll('main > section')]; return secs[secs.length - 1].id === 'dudas'; }));
   ok('en móvil no hay scroll suave por JS (nativo)', await p.evaluate(() => !document.documentElement.classList.contains('lenis')));
   const tap = await p.evaluate(() => [...document.querySelectorAll('a.btn')].map(a => Math.round(a.getBoundingClientRect().height)).filter(h => h > 0));
   ok('botones con altura táctil ≥ 42 px', tap.every(h => h >= 42), [Math.min(...tap), Math.max(...tap)]);
