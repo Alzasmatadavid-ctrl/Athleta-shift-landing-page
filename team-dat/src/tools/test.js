@@ -135,6 +135,21 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   ok('enmarcada: después, botón de la solicitud', framed2.link && /260646326019052/.test(framed2.href), framed2);
   await ctx.close(); await b.close();
 
+  // ---------- Estabilidad al cargar y tipografías propias ----------
+  b = await chromium.launch({ args: GL });
+  for (const [nm, vp, mob] of [['escritorio', { width: 1440, height: 900 }, false], ['móvil', { width: 390, height: 844 }, true]]) {
+    ctx = await b.newContext({ viewport: vp, isMobile: mob, hasTouch: mob });
+    p = await ctx.newPage(); const gf = [];
+    p.on('request', r => { if (/fonts\.(googleapis|gstatic)/.test(r.url())) gf.push(r.url()); });
+    await p.addInitScript(() => { window.__cls = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+    await p.goto(URL, { waitUntil: 'load' }); await wait(p, 3000);
+    const st = await p.evaluate(async () => { await document.fonts.ready; return { cls: +window.__cls.toFixed(3), anton: document.fonts.check('400 40px Anton'), sans: document.fonts.check('600 16px "Instrument Sans"') }; });
+    ok('sin saltos al cargar (' + nm + ', CLS < 0,05)', st.cls < 0.05, st.cls);
+    ok('tipografías propias cargadas y ninguna petición a Google Fonts (' + nm + ')', st.anton && st.sans && gf.length === 0, [st, gf.length]);
+    await ctx.close();
+  }
+  await b.close();
+
   // ---------- Respaldo: si las fotos no llegan, arranca el cielo por código ----------
   b = await chromium.launch({ args: GL });
   ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });

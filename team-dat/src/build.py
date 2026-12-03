@@ -43,9 +43,9 @@ page = f'''<title>TEAM DAT · David Alzas Team</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="image" href="assets/fondos/hero-d.webp" media="(orientation: landscape)">
 <link rel="preload" as="image" href="assets/fondos/hero-m.webp" media="(orientation: portrait)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-500-latin.woff2" crossorigin>
 <style>
 {css}
 </style>
