@@ -26,6 +26,11 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   ok('enlace «Saltar al contenido» para teclado', await p.evaluate(() => { const a = document.querySelector('a.skip'); return !!a && a.getAttribute('href') === '#inicio' && a.getBoundingClientRect().bottom <= 0; }));
   ok('fondo de la portada cargado (versión de escritorio)', await p.evaluate(() => { const pl = document.querySelector('.hero-plate'); return pl.classList.contains('is-ready') && /hero-d\.webp$/.test(pl.querySelector('img').currentSrc); }));
   ok('con las fotos listas, el cielo por código ni se crea', await p.evaluate(() => document.getElementById('sky').width === 300 && !document.documentElement.classList.contains('no-gl')));
+  // Orden general de la página: el de la web actual (davidalzascoach.com)
+  const orden = await p.evaluate(() => [...document.querySelectorAll('main > section')].map(s => s.id || s.classList[1]).join(','));
+  ok('orden de secciones como la web actual', orden === 'hero,historia,problema,pains,metodo,filosofia,ascenso,diferencia,resultados,incluye,para-quien,compromiso,aplicar,dudas', orden);
+  ok('el compromiso es una sección propia justo antes de la reserva', await p.evaluate(() => { const c = document.getElementById('compromiso'); return !!c && c.nextElementSibling.id === 'aplicar' && !!c.querySelector('h2[data-e="e188"]') && !document.querySelector('#aplicar .pledge'); }));
+  ok('la comparativa tiene su propia sección y el método conserva sus tarjetas', await p.evaluate(() => !!document.querySelector('#diferencia .vs2 .vs-new') && !document.querySelector('#metodo .vs2') && document.querySelectorAll('#metodo .build .bd').length === 4));
   // Orden: primero Calendly, el formulario solo aparece tras reservar
   const f0 = await p.evaluate(() => ({ cal: (document.querySelector('#cal-slot iframe') || {}).src || '', form: !!document.querySelector('#form-slot iframe'), panel: document.getElementById('step-form').hidden }));
   ok('paso 1: calendario de Calendly incrustado', /calendly\.com\/withdavidalzas\/30min\?/.test(f0.cal) && f0.cal.includes('hide_event_type_details=1') && f0.cal.includes('embed_type=Inline'), f0.cal);
