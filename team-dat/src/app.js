@@ -152,6 +152,39 @@
     if (remembered()) showForm(false); else mountCal();
   })();
 
+  /* ---------- Menú: marca la sección en la que estás ---------- */
+  (function navSpy() {
+    var links = $$('.nav a[href^="#"]:not(.btn)');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) { var s = d.querySelector(a.getAttribute('href')); if (s) map[s.id] = a; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var a = map[e.target.id]; if (!a) return;
+        if (e.isIntersecting) { links.forEach(function (l) { l.removeAttribute('aria-current'); }); a.setAttribute('aria-current', 'location'); }
+        else a.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { io.observe(d.getElementById(id)); });
+  })();
+
+  /* ---------- Foco de luz que sigue al ratón en las tarjetas ---------- */
+  (function spotlight() {
+    if (!canHover || reduce) return;
+    var raf = 0, last = null;
+    d.addEventListener('pointermove', function (e) {
+      var el = e.target.closest && e.target.closest('.pain-list li, .pack-list li, .vs-card');
+      if (!el) return;
+      last = { el: el, x: e.clientX, y: e.clientY };
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0; var r = last.el.getBoundingClientRect();
+        last.el.style.setProperty('--mx', (last.x - r.left) + 'px');
+        last.el.style.setProperty('--my', (last.y - r.top) + 'px');
+      });
+    }, { passive: true });
+  })();
+
   /* ---------- Las 52 semanas ---------- */
   var weeks = d.getElementById('weeks');
   if (weeks) { for (var w = 0; w < 52; w++) { var c = d.createElement('i'); c.className = 'wk x'; weeks.appendChild(c); } }

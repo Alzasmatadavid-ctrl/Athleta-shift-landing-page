@@ -15,7 +15,9 @@
 <meta property="og:image:alt" content="TEAM DAT: Tu físico, con una estrategia para ti.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070D">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <!-- PAGE:START -->
 <title>TEAM DAT · David Alzas Team</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -135,6 +137,10 @@ a{color:inherit}
 .nav{display:flex;align-items:center;gap:30px}
 .nav a:not(.btn){font-size:13.5px;color:var(--soft);text-decoration:none}
 .nav a:not(.btn):hover{color:#fff}
+.nav a:not(.btn){position:relative;padding-block:10px}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;border-radius:2px;background:var(--ice);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav a[aria-current]{color:#fff}
+.nav a[aria-current]::after,.nav a:not(.btn):hover::after{transform:scaleX(1)}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--ice));transform-origin:left;transform:scaleX(0)}
 @media (max-width:860px){.nav a:not(.btn){display:none}}
@@ -287,6 +293,12 @@ a{color:inherit}
 .pain-list .pn,.pack-list .pk-n{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(169,195,255,.32);background:rgba(5,7,13,.55);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--ice)}
 .pain-list q{font-weight:600;font-size:clamp(20px,1.85vw,25px);line-height:1.22;letter-spacing:-.012em;quotes:"«" "»"}
 @media (hover:hover){.pain-list li:hover,.pack-list li:hover{z-index:2;box-shadow:var(--fl-sh-hi);scale:1.025}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .pain-list li,.pack-list li,.vs-card{isolation:isolate}
+  .vs-card{position:relative}
+  .pain-list li::after,.pack-list li::after,.vs-card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(169,195,255,.13),transparent 65%);opacity:0;transition:opacity .45s}
+  .pain-list li:hover::after,.pack-list li:hover::after,.vs-card:hover::after{opacity:1}
+}
 .pain-list p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted)}
 .verdict{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 56px;align-items:end;margin-top:64px}
 .verdict p{margin:0;font-size:clamp(22px,2.5vw,34px);line-height:1.22;font-weight:500;letter-spacing:-.01em;max-width:30ch;text-wrap:balance}
@@ -530,6 +542,11 @@ a{color:inherit}
 .faq-list details[open] .pm{transform:rotate(45deg);background:var(--bone-ink);color:var(--bone)}
 .faq-list .ans{padding:0 56px 26px 0;color:var(--bone-muted);font-size:16.5px}
 .faq-list .ans p{margin:0}
+@media (prefers-reduced-motion:no-preference){@supports (interpolate-size:allow-keywords){
+  .faq-list{interpolate-size:allow-keywords}
+  .faq-list details::details-content{block-size:0;overflow-y:clip;transition:block-size .45s cubic-bezier(.2,.8,.2,1),content-visibility .45s allow-discrete}
+  .faq-list details[open]::details-content{block-size:auto}
+}}
 @media (max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}.faq-list .ans{padding-right:0}}
 
 /* 10 · La cumbre */
@@ -551,6 +568,12 @@ a{color:inherit}
 .mini-proof{display:flex;align-items:center;gap:16px;margin-bottom:30px}
 .mini-proof p{margin:0;font-size:16px;color:var(--soft)}
 .mini-proof b{color:#fff;font-weight:600}
+.voice{position:relative;margin:34px 0 0;padding:22px 24px 20px;border-radius:20px;background:var(--fl-bg);box-shadow:var(--fl-sh)}
+.voice::before{content:"";position:absolute;left:16%;right:16%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(169,195,255,.55),transparent)}
+.voice blockquote{margin:0;font-size:17px;line-height:1.5;font-weight:500;color:#fff;text-wrap:pretty}
+.voice figcaption{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;line-height:1.35;color:var(--muted)}
+.voice img{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(169,195,255,.35)}
+.voice figcaption b{display:block;color:#fff;font-weight:600;font-size:15px}
 .path{list-style:none;margin:0;padding:0;display:grid;gap:22px;counter-reset:p}
 .path li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:18px;align-items:start;counter-increment:p}
 .path li::before{content:counter(p);width:46px;height:46px;border-radius:50%;border:1px solid rgba(169,195,255,.55);display:grid;place-items:center;font-family:var(--f-display);font-size:20px;color:var(--ice);background:rgba(5,7,13,.5)}
@@ -724,7 +747,7 @@ a{color:inherit}
       </ol>
       <div class="verdict">
         <p class="rv" data-e="e36">El problema no son tus ganas. Es que has seguido planes hechos para otro. <em>Tu físico necesita una estrategia para ti.</em></p>
-        <a class="btn" href="#aplicar"><span class="bt" data-e="e37">Quiero mi estrategia</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn" href="#aplicar" data-magnetic><span class="bt" data-e="e37">Quiero mi estrategia</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -839,7 +862,7 @@ a{color:inherit}
           <h3 data-e="e89">Transformamos</h3>
           <p data-e="e90">Los cambios mantenidos acaban en un físico distinto y en unos hábitos que ya son tuyos.</p>
           <p class="why" data-e="e91"><b>Por qué dura</b>Llegas arriba sabiendo cómo mantenerte.</p>
-          <div class="cta-row"><a class="btn" href="#aplicar"><span class="bt" data-e="e92">Empezar mi ascenso</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+          <div class="cta-row"><a class="btn" href="#aplicar" data-magnetic><span class="bt" data-e="e92">Empezar mi ascenso</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
         </article>
         <div class="as-num" id="as-num" aria-hidden="true"></div>
         <div class="as-alt" aria-hidden="true">
@@ -899,7 +922,7 @@ a{color:inherit}
       </div>
       <p class="disclaimer" data-e="e115">Fotos y testimonios publicados con permiso de cada persona. Los resultados dependen del punto de partida, la constancia y el contexto de cada uno; no prometemos cifras ni plazos.</p>
       <div class="cta-row">
-        <a class="btn" href="#aplicar"><span class="bt" data-e="e116">Quiero ser el siguiente</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn" href="#aplicar" data-magnetic><span class="bt" data-e="e116">Quiero ser el siguiente</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <span class="cta-note" data-e="e117">Reserva tu llamada · Sin compromiso</span>
       </div>
     </div>
@@ -916,7 +939,7 @@ a{color:inherit}
         <h2 class="h2 rv" data-e="e119">Lo que llevas <em>en la mochila.</em></h2>
         <p class="lead" data-e="e120">No es un PDF y adiós. Es un equipo que te acompaña en cada paso.</p>
         <p class="price-note" data-e="e121"><b>La inversión</b>Depende de tu caso y del acompañamiento que necesites. Te la explico con claridad en la llamada de valoración, sin compromiso.</p>
-        <a class="btn" href="#aplicar"><span class="bt" data-e="e122">Solicitar mi valoración</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn" href="#aplicar" data-magnetic><span class="bt" data-e="e122">Solicitar mi valoración</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
       <ol class="pack-list">
         <li><span class="pk-n">01</span><div><h3 data-e="e123">Análisis inicial completo</h3><p data-e="e124">Formulario y llamada de valoración para conocer tu punto de partida, tu agenda y lo que ya has probado.</p></div><span class="pk-tag" data-e="e125">Antes de empezar</span></li>
@@ -962,7 +985,7 @@ a{color:inherit}
         </div>
       </div>
       <div class="cta-row">
-        <a class="btn" href="#aplicar"><span class="bt" data-e="e159">Encajo, quiero mi plaza</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn" href="#aplicar" data-magnetic><span class="bt" data-e="e159">Encajo, quiero mi plaza</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -1034,6 +1057,10 @@ a{color:inherit}
             <li><div><b data-e="e183">Completa tu solicitud</b><span data-e="e184">2 minutos para contarme tu situación y tu objetivo. Así preparo la llamada.</span></div></li>
             <li><div><b data-e="e185">Hablamos y empiezas</b><span data-e="e186">En la llamada vemos tu caso. Si TEAM DAT encaja contigo, empiezas con tu plan a medida y seguimiento 1 a 1.</span></div></li>
           </ol>
+          <figure class="voice">
+            <blockquote data-e="e209">«Por mi trabajo y mis horarios pensaba que bajar grasa era casi imposible. Entendí que no necesitaba hacerlo perfecto: necesitaba un plan adaptado a mi vida.»</blockquote>
+            <figcaption><img src="assets/avatar-ivan.webp" alt="" width="40" height="40" loading="lazy"><span><b data-e="e210">Ivan</b><span data-e="e211">−11 kg en 6 semanas · Cliente</span></span></figcaption>
+          </figure>
           <div class="pledge">
             <span class="pledge-tag"><svg class="tri-mark" viewBox="0 0 160 81" aria-hidden="true" focusable="false"><path d="M37 2.2H72L54 21H106L88 2.2H157.5L80 78L2.5 2.2Z"/></svg><span class="pt" data-e="e187">Compromiso Team DAT</span></span>
             <p data-e="e188">Si sigues el plan y haces todas tus revisiones durante las <strong>primeras 8 semanas</strong> y no hay ningún progreso medible, <strong>te devuelvo tu dinero.</strong></p>
@@ -1237,6 +1264,39 @@ a{color:inherit}
     });
 
     if (remembered()) showForm(false); else mountCal();
+  })();
+
+  /* ---------- Menú: marca la sección en la que estás ---------- */
+  (function navSpy() {
+    var links = $$('.nav a[href^="#"]:not(.btn)');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) { var s = d.querySelector(a.getAttribute('href')); if (s) map[s.id] = a; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var a = map[e.target.id]; if (!a) return;
+        if (e.isIntersecting) { links.forEach(function (l) { l.removeAttribute('aria-current'); }); a.setAttribute('aria-current', 'location'); }
+        else a.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { io.observe(d.getElementById(id)); });
+  })();
+
+  /* ---------- Foco de luz que sigue al ratón en las tarjetas ---------- */
+  (function spotlight() {
+    if (!canHover || reduce) return;
+    var raf = 0, last = null;
+    d.addEventListener('pointermove', function (e) {
+      var el = e.target.closest && e.target.closest('.pain-list li, .pack-list li, .vs-card');
+      if (!el) return;
+      last = { el: el, x: e.clientX, y: e.clientY };
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0; var r = last.el.getBoundingClientRect();
+        last.el.style.setProperty('--mx', (last.x - r.left) + 'px');
+        last.el.style.setProperty('--my', (last.y - r.top) + 'px');
+      });
+    }, { passive: true });
   })();
 
   /* ---------- Las 52 semanas ---------- */

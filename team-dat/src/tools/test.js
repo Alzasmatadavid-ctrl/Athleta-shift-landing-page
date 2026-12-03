@@ -85,6 +85,14 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   const calOk = await p.evaluate(() => ({ load: !!document.querySelector('#cal-slot .embed-load'), h: Math.round(document.querySelector('#cal-slot iframe').getBoundingClientRect().height), filtro: getComputedStyle(document.querySelector('#cal-slot iframe')).filter }));
   ok('calendario: se quita «Cargando calendario…», se ajusta su altura y va en oscuro', !calOk.load && calOk.h > 400 && /invert/.test(calOk.filtro), calOk);
   ok('botones de acción flotantes (vaivén + sombra en el suelo)', await p.evaluate(() => [...document.querySelectorAll('a.btn')].filter(a => a.offsetParent).every(a => getComputedStyle(a).animationName === 'btnfloat')));
+  ok('testimonio junto a la reserva idéntico al de Resultados (Ivan)', await p.evaluate(() => { const v = document.querySelector('.voice blockquote'); const c = document.querySelector('[data-e="e107"]'); return !!v && !!c && v.textContent.trim() === c.textContent.trim(); }));
+  ok('botones de acción de las secciones con efecto magnético', await p.evaluate(() => document.querySelectorAll('main a.btn[data-magnetic]').length >= 6));
+  await scrollTo(p, "document.getElementById('resultados').getBoundingClientRect().top + scrollY + 150"); await wait(p, 900);
+  ok('el menú marca la sección en la que estás', await p.evaluate(() => [...document.querySelectorAll('.nav a[aria-current]')].map(a => a.getAttribute('href')).join() === '#resultados'));
+  await scrollTo(p, "document.querySelector('.pain-list').getBoundingClientRect().top + scrollY - 160"); await wait(p, 1500);
+  { const cb = await p.locator('.pain-list li').nth(1).boundingBox(); await p.mouse.move(cb.x + cb.width * 0.3, cb.y + cb.height * 0.4, { steps: 4 }); await wait(p, 600);
+    ok('foco de luz que sigue al ratón en las tarjetas', await p.locator('.pain-list li').nth(1).evaluate(el => /px$/.test(el.style.getPropertyValue('--mx')) && getComputedStyle(el, '::after').opacity === '1'));
+    await p.mouse.move(5, 5); }
   ok('fondo de la cumbre cargado', await p.evaluate(() => document.querySelector('.summit-plate').classList.contains('is-ready')));
   await ctx.close();
 

@@ -78,7 +78,9 @@ full = f'''<!doctype html>
 <meta property="og:image:alt" content="TEAM DAT: Tu físico, con una estrategia para ti.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070D">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <!-- PAGE:START -->
 {page}<!-- PAGE:END -->
 </body>

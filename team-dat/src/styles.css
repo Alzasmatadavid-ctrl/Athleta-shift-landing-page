@@ -108,6 +108,10 @@ a{color:inherit}
 .nav{display:flex;align-items:center;gap:30px}
 .nav a:not(.btn){font-size:13.5px;color:var(--soft);text-decoration:none}
 .nav a:not(.btn):hover{color:#fff}
+.nav a:not(.btn){position:relative;padding-block:10px}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;border-radius:2px;background:var(--ice);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav a[aria-current]{color:#fff}
+.nav a[aria-current]::after,.nav a:not(.btn):hover::after{transform:scaleX(1)}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--ice));transform-origin:left;transform:scaleX(0)}
 @media (max-width:860px){.nav a:not(.btn){display:none}}
@@ -260,6 +264,12 @@ a{color:inherit}
 .pain-list .pn,.pack-list .pk-n{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(169,195,255,.32);background:rgba(5,7,13,.55);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--ice)}
 .pain-list q{font-weight:600;font-size:clamp(20px,1.85vw,25px);line-height:1.22;letter-spacing:-.012em;quotes:"«" "»"}
 @media (hover:hover){.pain-list li:hover,.pack-list li:hover{z-index:2;box-shadow:var(--fl-sh-hi);scale:1.025}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .pain-list li,.pack-list li,.vs-card{isolation:isolate}
+  .vs-card{position:relative}
+  .pain-list li::after,.pack-list li::after,.vs-card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(169,195,255,.13),transparent 65%);opacity:0;transition:opacity .45s}
+  .pain-list li:hover::after,.pack-list li:hover::after,.vs-card:hover::after{opacity:1}
+}
 .pain-list p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted)}
 .verdict{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 56px;align-items:end;margin-top:64px}
 .verdict p{margin:0;font-size:clamp(22px,2.5vw,34px);line-height:1.22;font-weight:500;letter-spacing:-.01em;max-width:30ch;text-wrap:balance}
@@ -503,6 +513,11 @@ a{color:inherit}
 .faq-list details[open] .pm{transform:rotate(45deg);background:var(--bone-ink);color:var(--bone)}
 .faq-list .ans{padding:0 56px 26px 0;color:var(--bone-muted);font-size:16.5px}
 .faq-list .ans p{margin:0}
+@media (prefers-reduced-motion:no-preference){@supports (interpolate-size:allow-keywords){
+  .faq-list{interpolate-size:allow-keywords}
+  .faq-list details::details-content{block-size:0;overflow-y:clip;transition:block-size .45s cubic-bezier(.2,.8,.2,1),content-visibility .45s allow-discrete}
+  .faq-list details[open]::details-content{block-size:auto}
+}}
 @media (max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}.faq-list .ans{padding-right:0}}
 
 /* 10 · La cumbre */
@@ -524,6 +539,12 @@ a{color:inherit}
 .mini-proof{display:flex;align-items:center;gap:16px;margin-bottom:30px}
 .mini-proof p{margin:0;font-size:16px;color:var(--soft)}
 .mini-proof b{color:#fff;font-weight:600}
+.voice{position:relative;margin:34px 0 0;padding:22px 24px 20px;border-radius:20px;background:var(--fl-bg);box-shadow:var(--fl-sh)}
+.voice::before{content:"";position:absolute;left:16%;right:16%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(169,195,255,.55),transparent)}
+.voice blockquote{margin:0;font-size:17px;line-height:1.5;font-weight:500;color:#fff;text-wrap:pretty}
+.voice figcaption{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;line-height:1.35;color:var(--muted)}
+.voice img{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(169,195,255,.35)}
+.voice figcaption b{display:block;color:#fff;font-weight:600;font-size:15px}
 .path{list-style:none;margin:0;padding:0;display:grid;gap:22px;counter-reset:p}
 .path li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:18px;align-items:start;counter-increment:p}
 .path li::before{content:counter(p);width:46px;height:46px;border-radius:50%;border:1px solid rgba(169,195,255,.55);display:grid;place-items:center;font-family:var(--f-display);font-size:20px;color:var(--ice);background:rgba(5,7,13,.5)}
