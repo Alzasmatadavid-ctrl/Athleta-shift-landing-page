@@ -70,6 +70,12 @@ a{color:inherit}
 /* Botones */
 .btn{--h:58px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:var(--h);padding:0 9px 0 28px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-family:var(--f-body);font-weight:700;font-size:14px;letter-spacing:.09em;text-transform:uppercase;border:0;cursor:pointer;white-space:nowrap;box-shadow:0 0 0 1px rgba(169,195,255,.25) inset,0 14px 44px -12px rgba(43,99,214,.85);transition:background .25s}
 .btn:hover{background:var(--blue-hi)}
+/* Botones de acción flotantes, a juego con las tarjetas: filo de luz arriba y sombra azul «en el suelo» */
+.btn{isolation:isolate}
+.btn::before{content:"";position:absolute;left:18%;right:18%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);opacity:.55;pointer-events:none}
+.btn::after{content:"";position:absolute;z-index:-1;left:12%;right:12%;bottom:-18px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(58,112,230,.55),rgba(43,99,214,0));pointer-events:none}
+.btn.sm{--fy:-2.5px}
+.btn.sm::after,.btn.line::after{display:none}
 .btn .arr{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--blue-deep);display:grid;place-items:center;flex:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .btn:hover .arr{transform:translateX(3px) rotate(-45deg)}
 .btn .arr svg{width:16px;height:16px}
@@ -173,6 +179,12 @@ a{color:inherit}
   .case:nth-child(2),.figs>div:nth-child(2){animation-duration:8.4s;animation-delay:-3s}
   .case:nth-child(3){animation-duration:7.6s;animation-delay:-5.2s}
   .pain-list li,.pack-list li,.bd{animation:floatg 7s ease-in-out infinite alternate}
+  @keyframes btnfloat{from{translate:0 0}to{translate:0 var(--fy,-5px)}}
+  @keyframes btnground{from{translate:0 0;scale:1 1;opacity:.95}to{translate:0 calc(var(--fy,-5px) * -1);scale:.82 1;opacity:.5}}
+  .btn{animation:btnfloat 3.5s ease-in-out infinite alternate}
+  .btn::after{animation:btnground 3.5s ease-in-out infinite alternate}
+  .btn::before{animation:edge 6s ease-in-out infinite}
+  .btn:hover,.btn:focus-visible,.btn:hover::after,.btn:focus-visible::after{animation-play-state:paused}
   .pain-list li::before,.pack-list li::before{animation:edge 6s ease-in-out infinite}
   .pain-list li:nth-child(2)::before,.pack-list li:nth-child(2)::before{animation-delay:-1s}
   .pain-list li:nth-child(3)::before,.pack-list li:nth-child(3)::before{animation-delay:-2s}

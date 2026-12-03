@@ -75,12 +75,14 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   ok('las dudas se abren al pulsar', await p.evaluate(() => document.querySelector('.faq-list details').open));
   // ancla
   await p.evaluate(() => window.scrollTo(0, 0)); await wait(p, 800);
-  await p.click('.top .btn'); await wait(p, 2600);
+  // El botón flota sin parar: se pulsa sin esperar a que esté quieto
+  await p.click('.top .btn', { force: true }); await wait(p, 2600);
   const anch = await p.evaluate(() => Math.round(document.querySelector('#aplicar').getBoundingClientRect().top));
   ok('el botón "Empezar" lleva al formulario', Math.abs(anch) < 90, anch);
   await scrollTo(p, "document.querySelector('#reserva').getBoundingClientRect().top + scrollY - 90"); await wait(p, 7000);
   const calOk = await p.evaluate(() => ({ load: !!document.querySelector('#cal-slot .embed-load'), h: Math.round(document.querySelector('#cal-slot iframe').getBoundingClientRect().height), filtro: getComputedStyle(document.querySelector('#cal-slot iframe')).filter }));
   ok('calendario: se quita «Cargando calendario…», se ajusta su altura y va en oscuro', !calOk.load && calOk.h > 400 && /invert/.test(calOk.filtro), calOk);
+  ok('botones de acción flotantes (vaivén + sombra en el suelo)', await p.evaluate(() => [...document.querySelectorAll('a.btn')].filter(a => a.offsetParent).every(a => getComputedStyle(a).animationName === 'btnfloat')));
   ok('fondo de la cumbre cargado', await p.evaluate(() => document.querySelector('.summit-plate').classList.contains('is-ready')));
   await ctx.close();
 
@@ -107,6 +109,7 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
   p = await ctx.newPage(); await p.goto(URL, { waitUntil: 'domcontentloaded' }); await wait(p, 3500);
   const rm = await p.evaluate(() => ({ motion: document.documentElement.classList.contains('js-motion'), num: document.getElementById('lunes-num').textContent, frames: [...document.querySelectorAll('#ascenso .frame')].map(e => getComputedStyle(e).opacity), sticky: getComputedStyle(document.querySelector('.ascent-stage')).position, title: getComputedStyle(document.querySelector('.ht-w > *')).animationName }));
+  ok('movimiento reducido: los botones no flotan', await p.evaluate(() => [...document.querySelectorAll('a.btn')].every(a => getComputedStyle(a).animationName === 'none')));
   ok('movimiento reducido: sin animaciones y todo visible', !rm.motion && rm.num === '52' && rm.frames.every(o => o === '1') && rm.sticky !== 'sticky' && rm.title === 'none', rm);
   await scrollTo(p, "document.querySelector('#ascenso').getBoundingClientRect().top + scrollY - 60"); await wait(p, 600); await p.screenshot({ path: out + '/reduced-ascent.png' });
   await scrollTo(p, "document.querySelector('#problema').getBoundingClientRect().top + scrollY - 60"); await wait(p, 600); await p.screenshot({ path: out + '/reduced-lunes.png' });
