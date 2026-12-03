@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="TEAM DAT">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TEAM DAT: Tu físico, con una estrategia para ti.">
+<meta property="og:image:alt" content="TEAM DAT: Llevas años intentando perder grasa, pero tu barriga sigue ahí.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070D">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -159,17 +159,16 @@ a{color:inherit}
 }
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(to bottom,rgba(5,7,13,0),rgba(5,7,13,.5) 50%,rgba(5,7,13,.9) 88%,var(--night));pointer-events:none}
 .hero-stage{position:relative;flex:0 0 auto;height:var(--stage-h);width:100%;max-width:1760px;margin-inline:auto}
-.hero-glow{position:absolute;left:calc(50% - 11vw);top:46%;width:min(74vw,900px);aspect-ratio:1;margin:calc(min(74vw,900px) / -2) 0 0 calc(min(74vw,900px) / -2);background:radial-gradient(closest-side,rgba(43,99,214,.46),rgba(43,99,214,.26) 30%,rgba(43,99,214,.11) 58%,rgba(43,99,214,.03) 82%,rgba(43,99,214,0));pointer-events:none}
-/* Monograma DA de TEAM DAT en el hueco del titular */
-.ht-gap{display:flex;align-items:center;justify-content:center}
-.hero-mark{display:block;width:70%;height:auto;overflow:visible;fill:var(--blue);stroke:var(--ice);stroke-width:9;stroke-linejoin:round;filter:drop-shadow(0 0 18px rgba(76,125,240,.75)) drop-shadow(0 0 2px rgba(169,195,255,.5))}
-.hero-title{position:absolute;inset:0;margin:0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-height:.86;letter-spacing:.004em}
+.hero-glow{position:absolute;left:50%;top:34%;width:min(74vw,900px);aspect-ratio:1;margin:calc(min(74vw,900px) / -2) 0 0 calc(min(74vw,900px) / -2);background:radial-gradient(closest-side,rgba(43,99,214,.46),rgba(43,99,214,.26) 30%,rgba(43,99,214,.11) 58%,rgba(43,99,214,.03) 82%,rgba(43,99,214,0));pointer-events:none}
+/* Titular (David, 03-12-2026): marca DA arriba, el planteamiento con contorno y el golpe en grande */
+.hero-title{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:clamp(10px,1.7vh,20px);padding:clamp(70px,11vh,110px) var(--gr) 1% var(--gl);font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-height:.86;letter-spacing:.004em;text-align:center}
+.ht-mark{position:relative;flex:1 1 0;min-height:0;width:100%;max-width:min(15vw,240px);max-height:calc(var(--stage-h) * .34)}
+.hero-mark{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;fill:var(--blue);stroke:var(--ice);stroke-width:9;stroke-linejoin:round;filter:drop-shadow(0 0 18px rgba(76,125,240,.75)) drop-shadow(0 0 2px rgba(169,195,255,.5))}
 .ht-w{display:inline-block;overflow:hidden;padding:.09em .05em .2em;margin:-.09em -.05em -.2em;vertical-align:top}
 .ht-w>span,.ht-w>em{display:inline-block}
-.ht1{position:absolute;z-index:1;left:0;right:0;top:34%;display:grid;grid-template-columns:minmax(0,.9fr) clamp(150px,calc(var(--stage-h) * .46),470px) minmax(0,1.6fr);font-size:clamp(72px,min(13.5vw,calc(var(--stage-h) * .36)),262px)}
-.ht-l{text-align:right}.ht-r{text-align:left}
-.ht2{position:absolute;z-index:3;left:0;right:0;bottom:1%;display:flex;justify-content:center;align-items:baseline;gap:.15em;font-size:clamp(64px,min(10.4vw,calc(var(--stage-h) * .28)),204px);text-shadow:0 4px 40px rgba(5,7,13,.55)}
-.ht2 em{font-size:.5em;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1.6px var(--ice)}
+.ht1{position:relative;z-index:3;max-width:100%;font-size:clamp(22px,min(3.3vw,calc(var(--stage-h) * .075)),64px);text-shadow:0 2px 26px rgba(5,7,13,.6)}
+.ht1 em{color:transparent;-webkit-text-stroke:1.4px var(--ice);letter-spacing:.03em;text-wrap:balance}
+.ht2{position:relative;z-index:3;display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 .2em;font-size:clamp(56px,min(8.4vw,calc(var(--stage-h) * .27)),180px);text-shadow:0 4px 40px rgba(5,7,13,.55)}
 .ht-dure{position:relative}
 .scr-under{left:1%;bottom:-.1em;width:98%;height:.19em}
 .hero-tag{position:absolute;z-index:3;top:20px;margin:0;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.75;color:var(--soft)}
@@ -191,14 +190,13 @@ a{color:inherit}
   .hero-proof{grid-column:1 / -1;justify-self:start}
 }
 @media (max-width:760px), (max-width:1100px) and (orientation:portrait){
-  .hero-stage{flex:0 0 auto;height:47vh;height:47svh;min-height:300px;max-height:600px}
-  .hero-glow{top:40%;left:50%}
-  .ht1{z-index:3;top:auto;bottom:1.62em;display:block;text-align:center;font-size:min(16.6vw,150px);text-shadow:0 4px 30px rgba(5,7,13,.6)}
-  .ht-gap{display:inline-block;width:.2em;position:relative}
-  .hero-mark{position:absolute;left:50%;bottom:1.12em;width:min(34vw,190px,calc((47svh - 2.48 * min(16.6vw,150px) - 110px) / .88));transform:translateX(-50%)}
-  .ht2{bottom:.1em;font-size:min(16.6vw,150px);flex-wrap:wrap;row-gap:.04em}
-  .ht2>.ht-w:first-child{flex-basis:100%;text-align:center}
-  .ht2 em{font-size:.47em;-webkit-text-stroke-width:1.3px}
+  .hero-stage{flex:1 0 auto;height:47vh;height:47svh;min-height:300px;max-height:600px}
+  .hero-glow{top:32%;left:50%}
+  .hero-title{padding:44px var(--gr) .1em var(--gl);gap:10px}
+  .ht-mark{max-width:min(34vw,190px);max-height:none}
+  .ht1{font-size:clamp(18px,6vw,32px)}
+  .ht1 em{max-width:17em;-webkit-text-stroke-width:1.1px}
+  .ht2{flex-direction:column;align-items:center;gap:.03em;font-size:min(15.5vw,140px);text-shadow:0 4px 30px rgba(5,7,13,.6)}
   .hero-tag-l,.hero-tag-r{display:none}
   .hero-tag-m{display:block;left:0;right:0;top:10px;text-align:center;font-size:10px;letter-spacing:.18em}
   .hero-base{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:22px 30px;text-align:center}
@@ -233,10 +231,9 @@ a{color:inherit}
   .pain-list li:nth-child(5)::before,.pack-list li:nth-child(5)::before{animation-delay:-4s}
   .pain-list li:nth-child(6)::before,.pack-list li:nth-child(6)::before{animation-delay:-5s}
   .hero .ht-w>*{animation:rise 1s cubic-bezier(.16,.84,.26,1) both}
-  .hero .ht-l .ht-w>*{animation-delay:.08s}
-  .hero .ht-r .ht-w>*{animation-delay:.17s}
-  .hero .ht2>.ht-w>*{animation-delay:.27s}
-  .hero .ht-dure .ht-w>*{animation-delay:.36s}
+  .hero .ht1 .ht-w>*{animation-delay:.08s}
+  .hero .ht2>.ht-w>*{animation-delay:.2s}
+  .hero .ht-dure .ht-w>*{animation-delay:.32s}
   @keyframes markdraw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}
   @keyframes markfill{from{fill-opacity:0}to{fill-opacity:1}}
   .hero-mark path{animation:markdraw 1.5s .25s cubic-bezier(.6,0,.2,1) both,markfill .9s 1.25s ease-out both}
@@ -685,13 +682,14 @@ a{color:inherit}
       <p class="hero-tag hero-tag-l" data-e="e6"><b>Team DAT</b><br>Transformación física</p>
       <p class="hero-tag hero-tag-r" data-e="e7">Para hombres comprometidos<br><b>de 25 a 45 años</b></p>
       <p class="hero-tag hero-tag-m" data-e="e8">Para hombres comprometidos de 25 a 45</p>
-      <h1 class="hero-title" aria-label="Tu físico, con una estrategia para ti.">
-        <span class="ht1" aria-hidden="true"><span class="ht-l"><span class="ht-w"><span data-e="e9">Tu</span></span></span><span class="sp"> </span><span class="ht-gap"><svg class="hero-mark" viewBox="0 0 800 705" aria-hidden="true" focusable="false"><path pathLength="1" d="M270 0H598Q675 0 675 78L595 290L800 705H665L625 625H462L520 508H565L525 430L385 705H247L327 545H5L190 172H325L210 405H362Q394 405 406 381L518 160Q528 140 505 140H208Z"/></svg></span><span class="ht-r"><span class="ht-w"><span data-e="e10">físico,</span></span></span></span>
-        <span class="ht2" aria-hidden="true"><span class="ht-w"><em data-e="e11">con una estrategia</em></span><span class="sp"> </span><span class="ht-dure"><span class="ht-w"><span data-e="e12">para ti.</span></span><svg class="scr scr-under" viewBox="0 0 300 28" preserveAspectRatio="none"><path pathLength="1" d="M4 15 C 40 5, 78 22, 120 11 S 198 5, 238 13 S 282 18, 296 8"/><path pathLength="1" d="M34 24 C 92 16, 152 26, 264 18"/></svg></span></span>
+      <h1 class="hero-title" aria-label="Llevas años intentando perder grasa, pero tu barriga sigue ahí.">
+        <span class="ht-mark" aria-hidden="true"><svg class="hero-mark" viewBox="0 0 800 705" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><path pathLength="1" d="M270 0H598Q675 0 675 78L595 290L800 705H665L625 625H462L520 508H565L525 430L385 705H247L327 545H5L190 172H325L210 405H362Q394 405 406 381L518 160Q528 140 505 140H208Z"/></svg></span>
+        <span class="ht1" aria-hidden="true"><span class="ht-w"><em data-e="e9">Llevas años intentando perder grasa, pero</em></span></span>
+        <span class="ht2" aria-hidden="true"><span class="ht-w"><span data-e="e10">tu barriga</span></span><span class="sp"> </span><span class="ht-dure"><span class="ht-w"><span data-e="e12">sigue ahí.</span></span><svg class="scr scr-under" viewBox="0 0 300 28" preserveAspectRatio="none"><path pathLength="1" d="M4 15 C 40 5, 78 22, 120 11 S 198 5, 238 13 S 282 18, 296 8"/><path pathLength="1" d="M34 24 C 92 16, 152 26, 264 18"/></svg></span></span>
       </h1>
     </div>
     <div class="wrap hero-base">
-      <p class="hero-sub" data-e="e13"><strong>Llevas años intentando perder grasa, pero tu barriga sigue ahí.</strong> Cada vez te cuesta más verte bien, sentirte cómodo con tu cuerpo y conseguir un físico que realmente te guste. Necesitas un programa que funcione y que esté adaptado a&nbsp;ti.</p>
+      <p class="hero-sub" data-e="e13">Cada vez te cuesta más verte bien, sentirte cómodo con tu cuerpo y conseguir un físico que realmente te guste. <strong>Necesitas un programa que funcione y que esté adaptado a&nbsp;ti.</strong></p>
       <div class="hero-cta">
         <a class="btn" href="#aplicar" data-magnetic><span class="bt" data-e="e14">Quiero mi estrategia</span> <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <span class="cta-note" data-e="e15">Reserva tu llamada · 30 min por teléfono</span>
@@ -1562,8 +1560,8 @@ a{color:inherit}
   var mm = gsap.matchMedia();
   mm.add('(min-width: 1101px), (min-width: 761px) and (orientation: landscape)', function () {
     var st = { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true };
-    gsap.to('.ht-l .ht-w', { xPercent: -9, ease: 'none', scrollTrigger: st });
-    gsap.to('.ht-r .ht-w', { xPercent: 9, ease: 'none', scrollTrigger: st });
+    gsap.to('.ht-mark', { yPercent: -16, ease: 'none', scrollTrigger: st });
+    gsap.to('.ht1', { yPercent: -40, ease: 'none', scrollTrigger: st });
   });
 
   // Titulares y textos

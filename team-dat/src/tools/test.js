@@ -22,7 +22,7 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   await wait(p, 2500);
   ok('sin errores de consola (escritorio)', errs.length === 0, errs.slice(0, 4));
   ok('clase js-motion activa', await p.evaluate(() => document.documentElement.classList.contains('js-motion')));
-  ok('titular legible para buscadores («Tu físico, con una estrategia para ti.»)', await p.evaluate(() => document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim() === document.querySelector('h1').getAttribute('aria-label')));
+  ok('titular legible para buscadores («Llevas años intentando perder grasa, pero tu barriga sigue ahí.»)', await p.evaluate(() => document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim() === document.querySelector('h1').getAttribute('aria-label')));
   ok('enlace «Saltar al contenido» para teclado', await p.evaluate(() => { const a = document.querySelector('a.skip'); return !!a && a.getAttribute('href') === '#inicio' && a.getBoundingClientRect().bottom <= 0; }));
   ok('fondo de la portada cargado (versión de escritorio)', await p.evaluate(() => { const pl = document.querySelector('.hero-plate'); return pl.classList.contains('is-ready') && /hero-d\.webp$/.test(pl.querySelector('img').currentSrc); }));
   ok('con las fotos listas, el cielo por código ni se crea', await p.evaluate(() => document.getElementById('sky').width === 300 && !document.documentElement.classList.contains('no-gl')));
@@ -155,20 +155,19 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   ok('enmarcada: después, botón de la solicitud', framed2.link && /260646326019052/.test(framed2.href), framed2);
   await ctx.close(); await b.close();
 
-  // ---------- Portátiles de poca altura: el titular no se pisa ----------
+  // ---------- El titular cabe y no se pisa (portátiles bajos, escritorio y móviles) ----------
   b = await chromium.launch({ args: GL });
-  for (const [w, h] of [[1366, 657], [1200, 610], [1440, 760]]) {
-    ctx = await b.newContext({ viewport: { width: w, height: h } });
+  for (const [w, h, mob] of [[1366, 657, 0], [1200, 610, 0], [1440, 760, 0], [1920, 950, 0], [390, 844, 1], [375, 667, 1], [360, 740, 1], [768, 1024, 1]]) {
+    ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: !!mob, hasTouch: !!mob });
     p = await ctx.newPage();
     await p.goto(URL, { waitUntil: 'domcontentloaded' }); await wait(p, 2600);
-    const gap = await p.evaluate(() => {
-      const r1 = document.querySelector('.ht-r .ht-w > *').getBoundingClientRect();
-      const r2 = document.querySelector('.ht-dure .ht-w > *').getBoundingClientRect();
-      const r3 = document.querySelector('.ht2 > .ht-w > *').getBoundingClientRect();
-      const r0 = document.querySelector('.ht-l .ht-w > *').getBoundingClientRect();
-      return { fisicoPara: Math.round(r2.top - r1.bottom), tuEstrategia: Math.round(r3.top - r0.bottom) };
+    const g = await p.evaluate(() => {
+      const r = s => document.querySelector(s).getBoundingClientRect();
+      const m = r('.hero-mark path'), s = r('.ht1 .ht-w > *'), k = r('.ht2'), st = r('.hero-stage');
+      return { marcaTexto: Math.round(s.top - m.bottom), textoGolpe: Math.round(k.top - s.bottom), marcaAlto: Math.round(m.height),
+        dentro: k.bottom <= st.bottom + 2 && m.top >= st.top - 2, ancho: k.left >= 0 && k.right <= innerWidth };
     });
-    ok(`titular sin pisarse en portátil ${w}×${h}`, gap.fisicoPara >= 12 && gap.tuEstrategia >= 12, gap);
+    ok(`titular entero y sin pisarse en ${w}×${h}`, g.marcaTexto >= 4 && g.textoGolpe >= 4 && g.marcaAlto >= 40 && g.dentro && g.ancho, g);
     await ctx.close();
   }
   await b.close();

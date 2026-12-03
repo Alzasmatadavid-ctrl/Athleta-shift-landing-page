@@ -75,7 +75,7 @@ full = f'''<!doctype html>
 <meta property="og:site_name" content="TEAM DAT">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TEAM DAT: Tu físico, con una estrategia para ti.">
+<meta property="og:image:alt" content="TEAM DAT: Llevas años intentando perder grasa, pero tu barriga sigue ahí.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070D">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">

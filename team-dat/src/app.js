@@ -447,8 +447,8 @@
   var mm = gsap.matchMedia();
   mm.add('(min-width: 1101px), (min-width: 761px) and (orientation: landscape)', function () {
     var st = { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true };
-    gsap.to('.ht-l .ht-w', { xPercent: -9, ease: 'none', scrollTrigger: st });
-    gsap.to('.ht-r .ht-w', { xPercent: 9, ease: 'none', scrollTrigger: st });
+    gsap.to('.ht-mark', { yPercent: -16, ease: 'none', scrollTrigger: st });
+    gsap.to('.ht1', { yPercent: -40, ease: 'none', scrollTrigger: st });
   });
 
   // Titulares y textos
