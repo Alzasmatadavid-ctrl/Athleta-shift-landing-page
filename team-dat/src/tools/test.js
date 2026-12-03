@@ -143,6 +143,24 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   ok('enmarcada: después, botón de la solicitud', framed2.link && /260646326019052/.test(framed2.href), framed2);
   await ctx.close(); await b.close();
 
+  // ---------- Portátiles de poca altura: el titular no se pisa ----------
+  b = await chromium.launch({ args: GL });
+  for (const [w, h] of [[1366, 657], [1200, 610], [1440, 760]]) {
+    ctx = await b.newContext({ viewport: { width: w, height: h } });
+    p = await ctx.newPage();
+    await p.goto(URL, { waitUntil: 'domcontentloaded' }); await wait(p, 2600);
+    const gap = await p.evaluate(() => {
+      const r1 = document.querySelector('.ht-r .ht-w > *').getBoundingClientRect();
+      const r2 = document.querySelector('.ht-dure .ht-w > *').getBoundingClientRect();
+      const r3 = document.querySelector('.ht2 > .ht-w > *').getBoundingClientRect();
+      const r0 = document.querySelector('.ht-l .ht-w > *').getBoundingClientRect();
+      return { fisicoPara: Math.round(r2.top - r1.bottom), tuEstrategia: Math.round(r3.top - r0.bottom) };
+    });
+    ok(`titular sin pisarse en portátil ${w}×${h}`, gap.fisicoPara >= 12 && gap.tuEstrategia >= 12, gap);
+    await ctx.close();
+  }
+  await b.close();
+
   // ---------- Estabilidad al cargar y tipografías propias ----------
   b = await chromium.launch({ args: GL });
   for (const [nm, vp, mob] of [['escritorio', { width: 1440, height: 900 }, false], ['móvil', { width: 390, height: 844 }, true]]) {
