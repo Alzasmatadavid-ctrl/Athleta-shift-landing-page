@@ -22,6 +22,8 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   await wait(p, 2500);
   ok('sin errores de consola (escritorio)', errs.length === 0, errs.slice(0, 4));
   ok('clase js-motion activa', await p.evaluate(() => document.documentElement.classList.contains('js-motion')));
+  ok('titular legible para buscadores («Tu físico, con una estrategia para ti.»)', await p.evaluate(() => document.querySelector('h1').textContent.replace(/\s+/g, ' ').trim() === document.querySelector('h1').getAttribute('aria-label')));
+  ok('enlace «Saltar al contenido» para teclado', await p.evaluate(() => { const a = document.querySelector('a.skip'); return !!a && a.getAttribute('href') === '#inicio' && a.getBoundingClientRect().bottom <= 0; }));
   ok('fondo de la portada cargado (versión de escritorio)', await p.evaluate(() => { const pl = document.querySelector('.hero-plate'); return pl.classList.contains('is-ready') && /hero-d\.webp$/.test(pl.querySelector('img').currentSrc); }));
   ok('con las fotos listas, el cielo por código ni se crea', await p.evaluate(() => document.getElementById('sky').width === 300 && !document.documentElement.classList.contains('no-gl')));
   // Orden: primero Calendly, el formulario solo aparece tras reservar
@@ -99,6 +101,9 @@ const scrollTo = (p, expr) => p.evaluate(e => { const y = (new Function('return 
   ok('botón fijo visible al bajar', await bar());
   await scrollTo(p, "document.querySelector('.form-card').getBoundingClientRect().top + scrollY - 120"); await wait(p, 1200);
   ok('botón fijo oculto junto al formulario', !(await bar()));
+  await scrollTo(p, "document.querySelector('.figs').getBoundingClientRect().top + scrollY - 200"); await wait(p, 2600);
+  ok('cifras (+50 / −50 kg) dentro de su tarjeta en móvil', await p.evaluate(() => [...document.querySelectorAll('.figs b')].every(b => b.scrollWidth <= b.clientWidth + 1)));
+  ok('logo y enlaces del pie con zona táctil ≥ 44 px', await p.evaluate(() => ['.top .brand', '.foot .brand', '.foot a:not(.brand)'].every(s => document.querySelector(s).getBoundingClientRect().height >= 44)));
   ok('en móvil no hay scroll suave por JS (nativo)', await p.evaluate(() => !document.documentElement.classList.contains('lenis')));
   const tap = await p.evaluate(() => [...document.querySelectorAll('a.btn')].map(a => Math.round(a.getBoundingClientRect().height)).filter(h => h > 0));
   ok('botones con altura táctil ≥ 42 px', tap.every(h => h >= 42), [Math.min(...tap), Math.max(...tap)]);

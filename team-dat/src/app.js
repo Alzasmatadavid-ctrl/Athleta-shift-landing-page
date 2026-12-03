@@ -372,7 +372,7 @@
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
   }
-  $$('a[href^="#"]').forEach(function (a) {
+  $$('a[href^="#"]:not(.skip)').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       var id = a.getAttribute('href');
       var el = id.length > 1 && d.querySelector(id);

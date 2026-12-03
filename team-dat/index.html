@@ -8,6 +8,11 @@
 <meta property="og:description" content="Un equipo. Una estrategia para cada persona. Pierde grasa, gana músculo y mejora tu composición corporal con seguimiento 1 a 1.">
 <meta property="og:image" content="assets/og.jpg">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="TEAM DAT">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TEAM DAT: Tu físico, con una estrategia para ti.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070D">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -52,6 +57,10 @@ img{max-width:100%;height:auto;display:block}
 em{font-style:normal}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:4px}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;padding:13px 20px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 14px 40px -12px rgba(0,0,0,.8);transition:top .2s}
+.skip:focus{top:12px}
+/* Espacio que leen Google y los lectores de pantalla pero que no ocupa sitio */
+.sp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre}
 ::selection{background:var(--blue);color:#fff}
 .wrap{width:100%;max-width:1280px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
 
@@ -113,7 +122,7 @@ a{color:inherit}
 .top{position:fixed;z-index:50;left:0;right:0;top:env(safe-area-inset-top,0px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .top.scrolled{background:rgba(5,7,13,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--head)}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;padding-block:10px;margin-block:-10px}
 .brand img{height:22px;width:auto}
 .da-mark{display:block;height:22px;width:auto;fill:var(--blue-hi);flex:none}
 .tri-mark{display:block;height:26px;width:auto;flex:none;overflow:visible;fill:none;stroke:var(--blue-hi);stroke-width:5;stroke-linejoin:miter}
@@ -308,7 +317,7 @@ a{color:inherit}
 .pile .print{box-shadow:0 0 0 1px rgba(214,224,255,.16),0 26px 54px -24px rgba(0,0,0,.9)}
 .pile .print:nth-child(2){margin-bottom:26px}
 .pile .print:nth-child(3){margin-bottom:52px}
-@media (max-width:760px){.pile{gap:8px}.pile .print figcaption{left:6px;bottom:6px;padding:5px 7px 4px;font-size:8.5px;letter-spacing:.1em}}
+@media (max-width:760px){.pile{gap:8px}.pile .print figcaption{left:6px;bottom:6px;padding:5px 7px 4px;font-size:10px;letter-spacing:.06em}}
 @media (max-width:900px){.story-grid{grid-template-columns:minmax(0,1fr)}.pile{order:-1;max-width:520px;margin-inline:auto}}
 
 /* 3b · Manifiesto */
@@ -393,7 +402,7 @@ a{color:inherit}
 .js-motion .frame{position:absolute;left:var(--gl);right:var(--gr);bottom:clamp(40px,9vh,96px);margin:0;opacity:0;visibility:hidden;will-change:opacity,transform}
 .js-motion .frame-intro{bottom:auto;top:50%;margin-top:-140px}
 .js-motion .as-num{display:block;position:absolute;right:calc(var(--gr) + 60px);bottom:clamp(30px,8vh,84px);font-family:var(--f-display);font-size:min(46vh,30vw);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(169,195,255,.5);font-variant-numeric:tabular-nums;pointer-events:none;user-select:none}
-.js-motion .as-alt{display:block;position:absolute;right:var(--gr);top:calc(var(--head) + 36px);bottom:clamp(40px,9vh,96px);width:30px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;color:var(--soft)}
+.js-motion .as-alt{display:block;position:absolute;right:var(--gr);top:calc(var(--head) + 36px);bottom:clamp(40px,9vh,96px);width:30px;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--soft)}
 .as-alt::before{content:"";position:absolute;right:5px;top:0;bottom:0;width:1px;background:var(--line-2)}
 .as-alt u{position:absolute;right:5px;bottom:0;top:0;width:1px;background:var(--ice);transform-origin:bottom;transform:scaleY(0)}
 .as-alt s{position:absolute;right:1px;width:9px;height:1px;background:var(--line-2);text-decoration:none}
@@ -423,6 +432,7 @@ a{color:inherit}
 .figs>div{padding:20px 24px 18px;border-radius:20px;background:#fff;box-shadow:var(--fl-light-sh)}
 .figs b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(56px,7vw,104px);line-height:.86;font-variant-numeric:tabular-nums;white-space:nowrap}
 .figs b small{font-size:.42em;margin-left:.08em}
+@media (max-width:600px){.figs{gap:16px}.figs>div{flex:1 1 0;padding:18px 18px 16px}}
 .figs div>span{display:block;margin-top:10px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-muted)}
 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.8vw,44px);margin-top:76px;align-items:start}
 .case{position:relative;min-width:0;padding:30px 26px 26px;border-radius:24px;background:#fff;box-shadow:var(--fl-light-sh);transition:box-shadow .45s,scale .45s cubic-bezier(.2,.8,.2,1)}
@@ -598,6 +608,7 @@ a{color:inherit}
 .foot{background:var(--night);border-top:1px solid var(--line);padding-block:30px calc(30px + env(safe-area-inset-bottom,0px))}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;font-size:13px;color:var(--muted)}
 .foot a{text-decoration:none}
+.foot a:not(.brand),.form-foot a{padding-block:12px}
 .foot a:hover{color:#fff}
 .foot .brand img,.foot .brand .da-mark{height:24px}
 .foot .brand .tri-mark{height:18px}
@@ -620,6 +631,7 @@ a{color:inherit}
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
+<a class="skip" href="#inicio">Saltar al contenido</a>
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="TEAM DAT, inicio">
@@ -647,8 +659,8 @@ a{color:inherit}
       <p class="hero-tag hero-tag-r" data-e="e7">Para hombres comprometidos<br><b>de 25 a 45 años</b></p>
       <p class="hero-tag hero-tag-m" data-e="e8">Para hombres comprometidos de 25 a 45</p>
       <h1 class="hero-title" aria-label="Tu físico, con una estrategia para ti.">
-        <span class="ht1" aria-hidden="true"><span class="ht-l"><span class="ht-w"><span data-e="e9">Tu</span></span></span><span class="ht-gap"><svg class="hero-mark" viewBox="0 0 800 705" aria-hidden="true" focusable="false"><path pathLength="1" d="M270 0H598Q675 0 675 78L595 290L800 705H665L625 625H462L520 508H565L525 430L385 705H247L327 545H5L190 172H325L210 405H362Q394 405 406 381L518 160Q528 140 505 140H208Z"/></svg></span><span class="ht-r"><span class="ht-w"><span data-e="e10">físico,</span></span></span></span>
-        <span class="ht2" aria-hidden="true"><span class="ht-w"><em data-e="e11">con una estrategia</em></span><span class="ht-dure"><span class="ht-w"><span data-e="e12">para ti.</span></span><svg class="scr scr-under" viewBox="0 0 300 28" preserveAspectRatio="none"><path pathLength="1" d="M4 15 C 40 5, 78 22, 120 11 S 198 5, 238 13 S 282 18, 296 8"/><path pathLength="1" d="M34 24 C 92 16, 152 26, 264 18"/></svg></span></span>
+        <span class="ht1" aria-hidden="true"><span class="ht-l"><span class="ht-w"><span data-e="e9">Tu</span></span></span><span class="sp"> </span><span class="ht-gap"><svg class="hero-mark" viewBox="0 0 800 705" aria-hidden="true" focusable="false"><path pathLength="1" d="M270 0H598Q675 0 675 78L595 290L800 705H665L625 625H462L520 508H565L525 430L385 705H247L327 545H5L190 172H325L210 405H362Q394 405 406 381L518 160Q528 140 505 140H208Z"/></svg></span><span class="ht-r"><span class="ht-w"><span data-e="e10">físico,</span></span></span></span>
+        <span class="ht2" aria-hidden="true"><span class="ht-w"><em data-e="e11">con una estrategia</em></span><span class="sp"> </span><span class="ht-dure"><span class="ht-w"><span data-e="e12">para ti.</span></span><svg class="scr scr-under" viewBox="0 0 300 28" preserveAspectRatio="none"><path pathLength="1" d="M4 15 C 40 5, 78 22, 120 11 S 198 5, 238 13 S 282 18, 296 8"/><path pathLength="1" d="M34 24 C 92 16, 152 26, 264 18"/></svg></span></span>
       </h1>
     </div>
     <div class="wrap hero-base">
@@ -1443,7 +1455,7 @@ a{color:inherit}
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
   }
-  $$('a[href^="#"]').forEach(function (a) {
+  $$('a[href^="#"]:not(.skip)').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       var id = a.getAttribute('href');
       var el = id.length > 1 && d.querySelector(id);

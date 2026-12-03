@@ -71,6 +71,11 @@ full = f'''<!doctype html>
 <meta property="og:description" content="Un equipo. Una estrategia para cada persona. Pierde grasa, gana músculo y mejora tu composición corporal con seguimiento 1 a 1.">
 <meta property="og:image" content="assets/og.jpg">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="TEAM DAT">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TEAM DAT: Tu físico, con una estrategia para ti.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070D">
 <link rel="icon" type="image/png" href="assets/favicon.png">
