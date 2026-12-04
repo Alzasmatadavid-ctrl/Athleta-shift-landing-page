@@ -39,7 +39,7 @@ Variante de la landing con la **nueva marca de servicio de David: TEAM DAT – D
 | Reserva primero | Pedido por David el 02-12-2026: **primero se reserva la llamada en Calendly y después se rellena el formulario**, para que nadie deje la solicitud sin reservar. La tarjeta de `#aplicar` (`#reserva`) tiene dos pasos: 1) calendario de Calendly incrustado (`calendly.com/withdavidalzas/30min`, con `hide_event_type_details=1` para que no se vea el nombre del evento); 2) el Jotform, que **no se carga** hasta que Calendly avisa de la reserva (mensaje `calendly.event_scheduled`, solo si viene de `https://calendly.com`). La reserva se recuerda 14 días en el navegador (`localStorage`, clave `tdat-llamada-reservada`). Si el calendario se abre en otra pestaña, y solo entonces, aparece «continúa con tu solicitud». En la vista previa de claude.ai salen botones en el mismo orden. Los parámetros `utm_*` viajan a Calendly y a Jotform. |
 | Presentación de la reserva | Pedido por David el 02-12-2026 con una captura de davidalzascoach.com: Calendly y el formulario van «como en la web actual». Marco oscuro redondeado (`.bezel`: 12 px de margen, radio 22/14 px, brillo azul suave), embebido alto y sin barras, círculo «Cargando…» mientras carga y nota pequeña centrada debajo. Los pasos 1·2 y la frase de introducción quedan encima, fuera del marco. Calendly gratuito no admite colores propios: su iframe lleva `filter: invert(.95) hue-rotate(180deg)` para quedar oscuro (las banderitas del prefijo salen con colores cambiados; con el plan Standard de Calendly se usarían colores reales). El script de Jotform sustituye el iframe por una copia: el círculo se quita con su aviso `formSettled`/`setHeight`, con la carga escuchada en el contenedor y, como red, a los 8 s. |
 | Calendly (ajustes de David) | Evento «Llamada de valoración TEAM DAT» (renombrado desde «…Kaizen» el 02-12-2026 con el conector de Calendly, junto con la descripción), 30 min, por teléfono (David llama), reservas hasta 3 días vista, con 3 preguntas propias. El enlace no cambió. Idioma del evento cambiado a español el mismo día. |
-| Jotform tras enviar | El formulario tiene activada una **redirección al terminar** (no se ve la dirección desde fuera; probablemente a Calendly, el orden antiguo). Cuando TEAM DAT se publique, cambiarla por un mensaje de gracias, o la persona volvería a ver el calendario. La web actual (davidalzascoach.com) usa el mismo formulario: no tocarla antes. |
+| Jotform tras enviar | El formulario tiene activada una **redirección al terminar** (no se ve la dirección desde fuera; probablemente a Calendly, el orden antiguo). TEAM DAT se publicó el 04-12-2026: falta cambiarla por un mensaje de gracias (pendiente del visto bueno de David), o la persona volvería a ver el calendario. La web antigua enlazaba el mismo formulario con su dirección de equipo (`form.jotform.com/team/260648253649062/asesorias-fitness-`): 260648253649062 es el equipo, el formulario es 260646326019052. |
 
 ## Editar textos con el ratón (vista previa)
 
@@ -147,6 +147,15 @@ node kaizen/src/tools/video.js CARPETA_FOTOGRAMAS m 25
 
 Leer primero el artifact (acción `read` con su dirección) y publicar con esa misma dirección el fragmento generado con `--artifact`. Los archivos de `assets/` ya publicados se conservan; solo hay que pasar los nuevos.
 
+### Publicar en davidalzascoach.com (en directo desde el 04-12-2026)
+
+- Pedido por David: llevar su dominio a TEAM DAT. `www.davidalzascoach.com` sirve TEAM DAT y `davidalzascoach.com` redirige (308) a www.
+- Proyecto de Vercel `team-dat`, conectado a este repositorio con carpeta raíz `team-dat`. `vercel.json` copia solo `index.html` y `assets/` a `dist/`: es lo único que se publica (estas notas, `src/` y `vercel.json` dan 404). Sus direcciones `*.vercel.app` siguen protegidas; solo el dominio es público.
+- Cómo está hecho: los dos dominios siguen dados de alta en el proyecto antiguo `kaizen-pg8s` (repositorio Kaizen, web «Método Kaizen»), porque las herramientas de Vercel disponibles no pueden quitar un dominio de un proyecto. El alias `www.davidalzascoach.com` apunta al despliegue de `team-dat` (`assign_alias`), y en `kaizen-pg8s` está desactivada la asignación automática de dominios (`autoAssignCustomDomains: false`) para que un despliegue nuevo de la web antigua no lo recupere.
+- **Publicar un cambio:** subir a la rama → Vercel crea un despliegue nuevo en `team-dat` → comprobarlo (`web_fetch_vercel_url`) → apuntar `www.davidalzascoach.com` a ese despliegue con `assign_alias` (el dominio sin www no hace falta: ya redirige a www). Sin este último paso, el dominio sigue sirviendo la versión anterior. Después, `node src/tools/vivo.js CARPETA` comprueba la web en directo (redirección, portada, imagen para compartir, archivos ocultos, Calendly en escritorio y móvil) y deja capturas.
+- **Volver a la web antigua:** `assign_alias` de `www.davidalzascoach.com` al despliegue de producción de `kaizen-pg8s` (el único que tiene, sigue listo) y reactivar en ese proyecto la asignación automática de dominios.
+- **Dejarlo ordenado del todo (opcional, lo hace David):** en Vercel, quitar los dos dominios de `kaizen-pg8s` (Settings → Domains) y añadirlos a `team-dat` (www como principal y el dominio sin www redirigiendo a www). Desde entonces, cada despliegue de producción de `team-dat` llegaría solo al dominio.
+
 ## Pendiente
 
 - Confirmar el plazo y las condiciones del compromiso (ahora, 8 semanas).
@@ -155,7 +164,8 @@ Leer primero el artifact (acción `read` con su dirección) y publicar con esa m
 - Sustituir las fotos de los casos por las originales en mayor resolución. No ampliarlas con IA: son pruebas.
 - Revisar el formulario de Jotform: opción «Perder grasa», tono del saludo y casilla de privacidad.
 - Política de privacidad enlazada desde la página.
-- Publicación: decidir si se crea un proyecto de Vercel solo para Kaizen y se hace público.
+- Jotform: cambiar la redirección tras enviar por un mensaje de gracias (ver «Jotform tras enviar»). Pendiente del visto bueno de David.
+- Opcional: mover los dominios de `kaizen-pg8s` a `team-dat` en Vercel (ver «Publicar en davidalzascoach.com»).
 - Probar la fluidez en un móvil real.
 - Decidir si se añade vídeo a la montaña (necesita créditos de Higgsfield).
 
