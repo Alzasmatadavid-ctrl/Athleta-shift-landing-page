@@ -39,6 +39,27 @@ frag_min = '\n'.join(lines)
 assert js.count("/*__FRAG__*/''") == 1, 'falta el marcador del shader en app.js'
 js = js.replace("/*__FRAG__*/''", json.dumps(frag_min))
 
+# Alto de pantalla fijo (--pantalla), medido antes de pintar nada. Ver el comentario del script.
+pantalla_js = '''<script>
+/* Alto de pantalla fijo para el diseño (--pantalla). En el navegador de Instagram la ventana cambia de
+   alto cada vez que su barra aparece o se esconde (al bajar o subir); si las secciones siguieran ese alto,
+   toda la página saltaría. Se mide al cargar y, en móviles y tabletas, solo se vuelve a medir si cambia
+   el ancho (al girar la pantalla). En ordenadores sigue siempre el tamaño de la ventana. */
+(function () {
+  var raiz = document.documentElement, ancho = 0,
+      tactil = window.matchMedia && matchMedia('(hover: none), (pointer: coarse)').matches;
+  function medir() {
+    var w = raiz.clientWidth, h = raiz.clientHeight || window.innerHeight;
+    if (h < 240 || (tactil && w === ancho)) return;
+    ancho = w;
+    raiz.style.setProperty('--pantalla', h + 'px');
+  }
+  medir();
+  window.addEventListener('resize', medir);
+  document.addEventListener('DOMContentLoaded', medir);
+})();
+</script>'''
+
 page = f'''<title>TEAM DAT · David Alzas Team</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="image" href="assets/fondos/hero-d.webp" media="(orientation: landscape)">
@@ -46,6 +67,7 @@ page = f'''<title>TEAM DAT · David Alzas Team</title>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-sans-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-500-latin.woff2" crossorigin>
+{pantalla_js}
 <style>
 {css}
 </style>

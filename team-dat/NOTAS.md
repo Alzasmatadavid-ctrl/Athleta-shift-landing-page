@@ -72,6 +72,7 @@ Las secciones de abajo vienen de la versión Kaizen: la técnica (estructura de 
 | Concepto | «La ascensión»: una subida de la noche al amanecer. |
 | Tarjetas flotantes | «¿Te suena?», Resultados y El acompañamiento van en tarjetas con sombra profunda y un vaivén lento (pedido por David el 24-11-2026). El 30-11-2026 pidió «buenas separaciones»: las rejillas de ¿Te suena? y El acompañamiento son regulares (sin columnas desplazadas) y sus tarjetas flotan **a la vez**, para que los huecos no cambien nunca; la vida individual la pone el filo de luz de cada tarjeta, que se enciende en ola. No volver a desacompasar el vaivén de tarjetas que están en filas. El vaivén usa la propiedad CSS `translate` para no pisar el `transform` de las animaciones de entrada, y se apaga con movimiento reducido. |
 | Portada | **Logotipo Kaizen, no foto** (pedido por David el 13-11-2026). El triángulo va dibujado en SVG entre «Pierde» y «grasa»; en móvil, encima del titular. La foto de David sigue en Historia y Resultados. |
+| Alto de pantalla fijo (04-12-2026) | David vio en Instagram que la página «pasa a otra parte» al bajar o subir. Causa: el navegador de Instagram cambia el alto de la ventana cada vez que su barra aparece o se esconde (al cambiar de bajar a subir), y las secciones medidas en unidades de pantalla (vh/svh: portada, 52 lunes, el ascenso, la cumbre) cambiaban de alto con ella; todo lo de debajo se movía hasta unos 850 px, y en iPhone nada lo compensa. Arreglo: un script en la cabecera (`pantalla_js` en `build.py`) mide el alto al cargar y lo guarda en la variable `--pantalla`; en móviles y tabletas solo vuelve a medir si cambia el ancho (al girar la pantalla) y en ordenador sigue siempre a la ventana. Las alturas, márgenes y tamaños que dependían del alto usan `calc(var(--pantalla) * …)`; también los escenarios fijos de 52 lunes y del ascenso, para que su contenido no se mueva ni cambie de tamaño. Solo los fondos fijos (`#sky`, `.plate`) siguen en `100lvh`, para cubrir siempre la pantalla. Si la ventana crece, la sombra del escenario del ascenso (`box-shadow`) rellena de noche el hueco bajo las fotos; «La diferencia» la tapa al terminar. Con la ventana quieta el diseño es idéntico al anterior (comprobado en cinco tamaños). **Regla:** no volver a usar vh/svh/dvh en alturas, márgenes o tamaños de las secciones; usar `--pantalla`. Lo vigila `src/tools/saltos.js`. |
 
 ## Dirección de arte
 
@@ -104,7 +105,7 @@ Hay un botón de solicitud cada una o dos pantallas. En móvil hay un botón fij
 ## Técnica
 
 ```
-kaizen/
+team-dat/
   index.html        ← GENERADO. No editar a mano.
   assets/           ← fotos, logos, imagen para compartir
     fondos/         ← fondos de la montaña listos para la web (escritorio -d, móvil -m)
@@ -116,10 +117,11 @@ kaizen/
   NOTAS.md
 ```
 
-- **Montar:** `python3 kaizen/src/build.py` (con `--artifact RUTA.html` genera además el fragmento para la vista previa de claude.ai).
+- **Montar:** `python3 team-dat/src/build.py` (con `--artifact RUTA.html` genera además el fragmento para la vista previa de claude.ai).
 - **Librerías:** GSAP 3.12.5 + ScrollTrigger (cdnjs) y Lenis 1.0.42 (jsDelivr). Lenis solo con ratón; en móvil el scroll es nativo.
 - **Fondos fotográficos:** la portada y la cumbre llevan un `.plate` (foto fija a la pantalla; la sección la recorta con `clip-path` y el contenido pasa por delante). El ascenso lleva `.as-film`: cuatro `.as-plate` apiladas que se funden y se desplazan según el scroll; los tramos están en `SPAN` dentro de `app.js`. Cada foto tiene versión apaisada y vertical (`<picture>`). La de la portada se precarga; las demás se descargan al acercarse (`data-src`).
 - **El cielo por código (respaldo):** `<canvas id="sky">` con un shader WebGL (`shader.frag`) que dibuja estrellas, cordilleras, la cumbre y el mar de nubes. Solo se crea si la foto de la sección visible tarda más de 450 ms o falla. Se controla con `uAlt`, `uDawn`, `uPeak` y `uSummit`, que cada sección `.window` fija con `data-alt`, `data-dawn`, `data-peak`, `data-summit`.
+- **Alto de pantalla fijo:** las secciones miden su altura con `--pantalla`, nunca con vh/svh/dvh (ver «Alto de pantalla fijo» en las decisiones).
 - **Sin movimiento:** si el visitante tiene «reducir movimiento», no se añade la clase `js-motion`: todo se muestra estático, sin escenas fijas ni película (la portada y la cumbre conservan su foto). Si no hay fotos ni WebGL, se añade `no-gl` y queda un degradado.
 - **Formulario:** `iframe` de Jotform más su script oficial, que ajusta la altura y pasa los parámetros de la dirección (por ejemplo `?utm_source=instagram`). Dentro de una vista previa enmarcada (claude.ai) se muestra un botón que abre el formulario, porque allí no se pueden incrustar páginas externas.
 - **Recorte de David (ya no se usa en la portada; se guarda por si vuelve):** `assets/hero-david-cut.webp` se obtuvo de la foto original con dos modelos de recorte (`tools/recorte_mascaras.py`), combinando las dos máscaras y limpiando el borde.
@@ -127,22 +129,26 @@ kaizen/
 ### Comprobar
 
 ```bash
-cd kaizen && python3 -m http.server 8765
+cd team-dat && python3 -m http.server 8765
 ```
 
 ```bash
-node kaizen/src/tools/test.js CARPETA_SALIDA
+node team-dat/src/tools/test.js CARPETA_SALIDA
 ```
 
 ```bash
-node kaizen/src/tools/shoot.js CARPETA_SALIDA "d:1440x900,m:390x844:m"
+node team-dat/src/tools/saltos.js
 ```
 
 ```bash
-node kaizen/src/tools/video.js CARPETA_FOTOGRAMAS m 25
+node team-dat/src/tools/shoot.js CARPETA_SALIDA "d:1440x900,m:390x844:m"
 ```
 
-`test.js` comprueba formulario, fondos, contador de lunes, ascenso y su película, botón fijo, movimiento reducido, vista enmarcada, respaldo sin fotos y sin WebGL. `shoot.js` captura cada sección. `video.js` graba el recorrido fotograma a fotograma (`m` móvil, `d` escritorio); después se monta con `ffmpeg`. `og.js` regenera la imagen para compartir.
+```bash
+node team-dat/src/tools/video.js CARPETA_FOTOGRAMAS m 25
+```
+
+`test.js` comprueba formulario, fondos, contador de lunes, ascenso y su película, botón fijo, movimiento reducido, vista enmarcada, respaldo sin fotos y sin WebGL. `saltos.js` simula en un móvil la barra del navegador que aparece y se esconde y comprueba que nada se mueve (más de 2 px cuenta como salto). `shoot.js` captura cada sección. `video.js` graba el recorrido fotograma a fotograma (`m` móvil, `d` escritorio); después se monta con `ffmpeg`. `og.js` regenera la imagen para compartir.
 
 ### Actualizar la vista previa de claude.ai
 
@@ -169,7 +175,7 @@ Leer primero el artifact (acción `read` con su dirección) y publicar con esa m
 - Política de privacidad enlazada desde la página.
 - Jotform: David tiene que cambiar «tras enviar» de la redirección a la página de gracias (el texto ya está puesto; ver «Jotform tras enviar»). Después, comprobarlo con una solicitud de prueba y borrarla.
 - Opcional: mover los dominios de `kaizen-pg8s` a `team-dat` en Vercel (ver «Publicar en davidalzascoach.com»).
-- Probar la fluidez en un móvil real.
+- Probar en un móvil real, dentro de Instagram, que la página ya no salta al bajar y subir (arreglado y comprobado en simulación el 04-12-2026; ver «Alto de pantalla fijo»).
 - Decidir si se añade vídeo a la montaña (necesita créditos de Higgsfield).
 
 ## Fondos de la montaña (hecho) y vídeo (opcional)
