@@ -467,6 +467,8 @@
     if (!box) return;
     gsap.from($$('.print', box), { y: 40, opacity: 0, scale: 0.94, duration: 0.9, ease: 'power3.out', stagger: p[1], clearProps: 'all', scrollTrigger: { trigger: box, start: 'top 82%', once: true } });
   });
+  // Retrato de David: sube al acercarse
+  if ($('.portrait')) gsap.from('.portrait', { y: 40, opacity: 0, scale: 0.97, duration: 0.95, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: '.portrait', start: 'top 86%', once: true } });
   gsap.from('.case > :not(.case-prints)', { y: 22, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.04, scrollTrigger: { trigger: '.cases', start: 'top 70%', once: true } });
   // Permiso de ascenso: el billete sube y los sellos caen
   gsap.from('.permit', { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.permit', start: 'top 86%', once: true } });

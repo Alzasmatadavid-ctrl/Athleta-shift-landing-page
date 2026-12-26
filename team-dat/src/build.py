@@ -125,5 +125,7 @@ if '--artifact' in sys.argv:
     assert page.count(style_block) == 1 and page.count(app_block) == 1
     preview = page.replace(style_block, f'<style>\n{css}\n{ed_css}\n</style>')
     preview = preview.replace(app_block, '<script>\n' + ed_js + '\nwindow.__tdApp = function () {\n' + js + '\n};\nTDE.boot();\n</script>')
+    # Descripción que claude.ai usa para encontrar la vista previa (no va en la web publicada)
+    preview = preview.replace('</title>\n', '</title>\n<meta name="claude:search" content="Página de captación de TEAM DAT, un servicio de entrenamiento online para perder grasa. Cuenta la historia del entrenador con fotos reales, el método, resultados de clientes y preguntas frecuentes, y termina con la reserva de una llamada y un formulario de solicitud. Diseño oscuro azul noche, titulares grandes en mayúsculas y animaciones al hacer scroll. También: landing page, web de entrenador personal, página de ventas.">\n', 1)
     dst.write_text(preview.replace('</head>\n<body>\n', '').strip() + '\n', encoding='utf-8')
     print(f'fragmento para la vista previa (con editor de textos): {dst}')
